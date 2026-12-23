@@ -46,7 +46,9 @@ SELECT t.*,
     coalesce(p.passed_on, 0) AS passed_on,
     coalesce(s.passed_fast, 0) AS passed_fast,
     s.half_gone_seconds,
-    CASE WHEN t.money_in > 0 THEN coalesce(s.passed_fast, 0)::DOUBLE / t.money_in::DOUBLE ELSE 0 END AS fast_share
+    CASE WHEN t.money_in > 0 THEN coalesce(s.passed_fast, 0)::DOUBLE / t.money_in::DOUBLE ELSE 0 END AS fast_share,
+    -- How much of the money it sent was money that came in. The rest was its own.
+    CASE WHEN t.money_out > 0 THEN coalesce(p.passed_on, 0)::DOUBLE / t.money_out::DOUBLE ELSE 0 END AS source_share
 FROM totals t
 LEFT JOIN speed s USING (account, currency)
 LEFT JOIN passed p USING (account, currency);
@@ -54,7 +56,7 @@ LEFT JOIN passed p USING (account, currency);
 -- 1. Money in and out fast.
 INSERT INTO reasons
 SELECT m.account, m.currency, 'pass_through',
-    round((SELECT points FROM sign_info WHERE sign = 'pass_through') * m.fast_share
+    round((SELECT points FROM sign_info WHERE sign = 'pass_through') * m.fast_share * m.source_share
         * CASE WHEN half_gone_seconds <= 21600 THEN 1.0
                WHEN half_gone_seconds <= 86400 THEN 0.9
                ELSE 0.8 END, 2),
@@ -65,6 +67,8 @@ FROM account_money m
 JOIN typical t USING (currency)
 CROSS JOIN settings s
 WHERE m.fast_share >= s.pass_share
+    -- Without this, anyone who spends more than they get in would look like a mule.
+    AND m.source_share >= s.pass_source
     AND m.money_in >= t.amount * s.pass_size
     AND m.transfers_in + m.transfers_out >= s.pass_transfers;
 

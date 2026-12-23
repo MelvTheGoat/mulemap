@@ -4,6 +4,7 @@
 CREATE OR REPLACE TABLE settings AS SELECT
     48  AS fast_hours,          -- money that leaves within this time counts as "fast"
     0.5 AS pass_share,          -- this much of the money in must leave fast
+    0.5 AS pass_source,         -- and this much of the money out must be money that came in, not the account's own
     3   AS pass_size,           -- money in must be at least this many typical transfers
     3   AS pass_transfers,      -- and the account must have at least this many transfers
     72  AS crowd_hours,         -- the window for counting many senders or receivers
@@ -16,25 +17,34 @@ CREATE OR REPLACE TABLE settings AS SELECT
     30  AS quiet_days,          -- no activity for this long is "quiet"
     7   AS busy_days,           -- the window for counting activity after the quiet time
     5   AS busy_transfers,      -- this many transfers in that window is "busy"
-    7.0 AS list_line;           -- an account needs this many points to be listed
+    20  AS rare_from,           -- something is "rare" if fewer than 1 in 20 accounts do it
+    0.25 AS rare_passing_from,  -- rare things only count for accounts that pass on at least this much
+    7.0 AS list_line;           -- an account is listed if either method gives it this many points
 
 -- Points for each sign. Money in and out fast is the main one, so it can score the most.
 -- Two weaker signs (3 + 3) are not enough to reach the line of 7 on their own.
+-- The "normal" signs have no fixed points. They depend on how rare the behaviour is in this file.
 CREATE OR REPLACE TABLE sign_info AS
 SELECT * FROM (VALUES
-    ('pass_through', 1, 10.0, 'Money in and out fast',
+    ('pass_through', 'rules', 1, 10.0, 'Money in and out fast',
      'A shared pot, a savings group (ajo or esusu), a payment agent or a wages account also passes money on fast. Ask what the account is for.'),
-    ('round_trip', 2, 7.0, 'Money that comes back',
+    ('round_trip', 'rules', 2, 7.0, 'Money that comes back',
      'Friends who lend to each other, or linked companies that move their own money around, can look the same.'),
-    ('many_senders', 3, 3.0, 'Many senders',
+    ('many_senders', 'rules', 3, 3.0, 'Many senders',
      'A shop, a school, a church, a landlord or a collection for an event also gets money from many people.'),
-    ('many_receivers', 4, 3.0, 'Many receivers',
+    ('many_receivers', 'rules', 4, 3.0, 'Many receivers',
      'An employer paying salaries, or a business paying its suppliers, also pays many people at once.'),
-    ('under_limit', 5, 3.0, 'Amounts just under a limit',
+    ('under_limit', 'rules', 5, 3.0, 'Amounts just under a limit',
      'Rent, school fees or a fixed price can sit just under a limit by chance. A bank may also set its own transfer limit.'),
-    ('woke_up', 6, 3.0, 'Quiet account gets busy',
-     'A person may start a business, plan a wedding or get a new job, and use an old account again.')
-) AS t(sign, sign_order, points, title, innocent);
+    ('woke_up', 'rules', 6, 3.0, 'Quiet account gets busy',
+     'A person may start a business, plan a wedding or get a new job, and use an old account again.'),
+    ('rare_passing', 'normal', 7, NULL, 'Passes on more than others do',
+     'Most accounts in this file may simply be of another kind. In a file of shoppers, one honest payment agent will stand out.'),
+    ('rare_people', 'normal', 8, NULL, 'More new contacts than others',
+     'A new shop, a trader at a fair or a person collecting for an event also meets many new people at once.'),
+    ('rare_day', 'normal', 9, NULL, 'A day unlike its other days',
+     'A birthday, a sale, a payday or a one-off project can make one day very busy.')
+) AS t(sign, method, sign_order, points, title, innocent);
 
 -- Reporting limits set by law. Sources are in docs/method.md.
 CREATE OR REPLACE TABLE reporting_limits AS
