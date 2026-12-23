@@ -15,8 +15,12 @@ DATA = Path(__file__).parents[3] / "data"
 SOURCE = "https://huggingface.co/datasets/LordNR/AMLGraphX-IBM-AML/resolve/main/IBM-AML-{name}.zip"
 
 # The SHA-256 fingerprint of each file. If one byte is different, the fingerprint changes.
-# The HI-Small one matches three other copies on Hugging Face.
+# The large HI-Small file matches three other copies on Hugging Face. For the others we saved what we first got,
+# so a changed file is noticed.
 FINGERPRINTS = {
+    "HI-Small_Patterns.txt": "2c546b5ce6009e73851f0139af053cf845f08bf92f3bc82fe1eb937dec2ef39b",
+    "LI-Small_Trans.csv": "f7a9940339c78b5d1476071505b5867c0f5319640b9c4279d13f531bf965319d",
+    "LI-Small_Patterns.txt": "734c15b7ff4be1a04a3529bd1524b92c1e8b62289d3ce4881423596ee47a208f",
     "HI-Small_Trans.csv": "b19d39f515523373f991b689c07e11e7b0b95c17a2c27a87d91584ae16c5b040",
 }
 
