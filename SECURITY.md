@@ -4,12 +4,11 @@ MuleMap has no server. Your file is opened in your own browser and never sent an
 
 ## Report a problem
 
-**Never put real names, account numbers or files in a report.** Use the sample file, or made-up data, to show the problem.
+Email [mlvyn.t@gmail.com](mailto:mlvyn.t@gmail.com?subject=MuleMap). Say what happened, and which browser you use.
 
-- **Something that could put a visitor's file at risk:** please report it in private. Open the [Security tab](https://github.com/MelvTheGoat/mulemap/security) and choose **Report a vulnerability**.
-- **Anything else:** open an [issue](https://github.com/MelvTheGoat/mulemap/issues). Everyone can read issues.
+**Never send real names, account numbers or files.** Use the sample file, or made-up data, to show the problem.
 
-This is a free project looked after by one person, so an answer may take some days.
+If the problem could put a visitor's file at risk, please send an email and do not open a public issue. This is a free project looked after by one person, so an answer may take some days.
 
 ## What is checked before every new version
 

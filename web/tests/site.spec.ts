@@ -75,3 +75,10 @@ test("opening an old link with no file loaded shows the first screen", async ({ 
   await page.goto(`${SITE}/#/account/3`);
   await expect(page.getByRole("button", { name: "Try a sample" })).toBeVisible();
 });
+
+test("a visitor can find who to email about a problem", async ({ page }) => {
+  await page.goto(SITE);
+  await expect(page.locator("footer").getByRole("link", { name: "mlvyn.t@gmail.com" })).toHaveAttribute("href", /^mailto:/);
+  await page.goto(`${SITE}/#/privacy`);
+  await expect(page.locator("main").getByRole("link", { name: "mlvyn.t@gmail.com" })).toBeVisible();
+});

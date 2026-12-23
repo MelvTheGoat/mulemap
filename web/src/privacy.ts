@@ -51,6 +51,6 @@ export function privacyPage() {
     p("You can also take the names out first. MuleMap does not need them. Give each account a code, such as A1 and A2, and always use the same code for the same account. The list will be the same."),
 
     h2("Found a problem?"),
-    p("Please tell us, and never include real account details. ", link("How to report a problem", `${REPO}/blob/main/SECURITY.md`), ".")));
+    p("Email ", link("mlvyn.t@gmail.com", "mailto:mlvyn.t@gmail.com?subject=MuleMap"), ". Say what happened and which browser you use. Never include real names, account numbers or files.")));
   focusMain();
 }
