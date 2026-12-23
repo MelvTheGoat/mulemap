@@ -36,7 +36,8 @@ def measures(part: Part) -> dict[str, np.ndarray]:
     return out
 
 
-def normal_score(part: Part, design: str = "all") -> np.ndarray:
+def normal_score(part: Part, design: str = "gated") -> np.ndarray:
+    """"gated" is what the website does: the other surprises only count next to passing money on."""
     s = {name: surprise(values, part.train) for name, values in measures(part).items()}
     others = s["people_s"] + s["people_r"] + s["day_s"] + s["day_r"]
     if design == "passing":
