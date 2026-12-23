@@ -27,6 +27,7 @@ def main():
         print(f"\n== {name}", flush=True)
         subprocess.run([sys.executable, "-m", f"mulemap.research.{name}", *args], check=True)
         print(f"== {name} done in {(time.time() - start) / 60:.1f} minutes", flush=True)
+    subprocess.run([sys.executable, "-m", "mulemap.write_readme"], check=True)
 
 
 if __name__ == "__main__":
