@@ -1,0 +1,15 @@
+{
+  "first_meeting": {
+    "laundering": 0.7675438596491229,
+    "normal": 0.0373770749506486
+  },
+  "laundering_passed_on_within_a_day": 0.13201703445605883,
+  "found_with_all": 0.4470760233918129,
+  "found_without": {
+    "How much the two accounts moved": 0.11345029239766082,
+    "How many transfers they made": 0.17105263157894737,
+    "How many different accounts they dealt with": 0.36871345029239766,
+    "How long since their last transfer": 0.2690058479532164,
+    "Whether the two dealt with each other before": 0.019005847953216373
+  }
+}

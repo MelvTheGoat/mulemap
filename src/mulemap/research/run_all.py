@@ -16,6 +16,7 @@ STEPS = [
     ("normal",),
     ("test_a",),
     ("test_b",),
+    ("clues",),
     ("test_c",),
     ("test_accounts",),
 ]
