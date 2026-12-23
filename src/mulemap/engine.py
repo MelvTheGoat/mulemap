@@ -74,3 +74,19 @@ def analyse(path: str | Path, columns: dict[str, str] | None = None, day_first: 
     for step in STEPS:
         db.execute(read_sql(step))
     return db
+
+
+def second_opinion(db: duckdb.DuckDBPyConnection) -> dict[str, int]:
+    """The trained model's view: a place for each account. Run this after "analyse"."""
+    import numpy as np
+
+    from .model import load_trees, score
+
+    trees = load_trees()
+    db.execute(read_sql("06_features"))
+    raw = db.execute(f"SELECT id, {', '.join(f'{f}::FLOAT AS {f}' for f in trees['features'])} FROM features ORDER BY id").fetchnumpy()
+    x = np.column_stack([np.ma.filled(np.ma.asarray(raw[f], dtype=np.float32), np.nan) for f in trees["features"]])
+    ids, scores = np.asarray(raw["id"]), score(trees, x)
+    db.execute("CREATE OR REPLACE TABLE model_scores AS SELECT unnest($1) AS id, unnest($2) AS score", [ids, scores])
+    db.execute(read_sql("07_second_opinion"))
+    return dict(db.execute("SELECT account, place FROM model_view").fetchall())

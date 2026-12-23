@@ -6,7 +6,7 @@ readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.12"
 # DuckDB must be the same engine version as the browser package in web/package.json.
-dependencies = ["duckdb==1.5.4"]
+dependencies = ["duckdb==1.5.4", "numpy>=2"]
 
 [project.scripts]
 mulemap = "mulemap.cli:main"

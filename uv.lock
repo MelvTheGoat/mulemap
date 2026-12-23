@@ -103,6 +103,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "duckdb" },
+    { name = "numpy" },
 ]
 
 [package.dev-dependencies]
@@ -118,7 +119,10 @@ research = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "duckdb", specifier = "==1.5.4" }]
+requires-dist = [
+    { name = "duckdb", specifier = "==1.5.4" },
+    { name = "numpy", specifier = ">=2" },
+]
 
 [package.metadata.requires-dev]
 dev = [
