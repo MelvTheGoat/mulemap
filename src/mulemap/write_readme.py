@@ -14,7 +14,7 @@ TYPES = {"FAN-IN": "Fan-in: many pay one", "FAN-OUT": "Fan-out: one pays many", 
 
 
 def section() -> str:
-    a, b, c, accounts = (json.loads((ROOT / f"results/{n}.json").read_text()) for n in ("test_a", "test_b", "test_c", "test_accounts"))
+    a, b, c, accounts, clues = (json.loads((ROOT / f"results/{n}.json").read_text()) for n in ("test_a", "test_b", "test_c", "test_accounts", "clues"))
     f1 = lambda name, view: f"{a['models'][name][view]['f1']['mean'] * 100:.1f}"
     share = lambda x: f"{x * 100:.0f}%"
     ach = a["simple_rules"]["Flag every ACH transfer"]
@@ -31,6 +31,8 @@ def section() -> str:
         "| Type | Cases | Rules | Learned normal | Model that saw it | Model that never saw it |", "|---|---|---|---|---|---|",
         *[f"| {TYPES[k]} | {r['cases']} | " + " | ".join(share(r[m]["transfers_found"]) for m in ("rules", "normal", "saw", "never_saw")) + " |"
           for k, r in b["views"]["without_type"]["all"].items()], "",
+        "The rules and learned normal fail this test. The trained model finds even types it never saw, but the data makes that easy: "
+        f"{share(clues['first_meeting']['laundering'])} of laundering is between two accounts that never dealt with each other before, against {share(clues['first_meeting']['normal'])} of normal transfers. Do not expect this on real data.", "",
         "There are few cases of each type, so small gaps mean nothing. The [results page](https://melvthegoat.github.io/mulemap/#/results) has the likely range of each number.", "",
         f"**Test C: innocent accounts that look guilty.** Before the first run we set a target: each innocent kind is listed at most {share(c['target_innocent'])} of the time, and at least {share(c['target_mules'])} of mules are listed.", "",
         "| Kind of account | On the list | Target |", "|---|---|---|",
@@ -38,7 +40,9 @@ def section() -> str:
         "**Whole accounts.** How many of the first 100 accounts are mules?", "",
         "| File | MuleMap's list | Trained model | Most active accounts |", "|---|---|---|---|",
         *[f"| {r['title']} | {r['top_100']['list']['mules']} | {r['top_100']['model']['mules']} | {r['top_100']['simple']['mules']} |" for r in accounts["files"].values()], "",
-        f"**Test D: a set the model never saw.** The F1 score falls from {f1('in_browser', 'all')} to {accounts['test_d']['trained_on_hi']['f1']['mean'] * 100:.1f} on LI-Small.", "",
+        "The list does badly on this data. The trained model learned from the same simulator, so it knows how these mules behave. It would not know yours, so it stays a second opinion.", "",
+        f"**Test D: a set the model never saw.** The F1 score falls from {f1('in_browser', 'all')} to {accounts['test_d']['trained_on_hi']['f1']['mean'] * 100:.1f} on LI-Small, which has far less laundering. "
+        f"A model trained on LI-Small itself scores {accounts['test_d']['trained_on_li']['f1']['mean'] * 100:.1f}, so that set is simply harder.", "",
     ]
     return "\n".join(lines)
 
