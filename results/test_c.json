@@ -1,0 +1,147 @@
+{
+  "target_innocent": 0.1,
+  "target_mules": 0.8,
+  "towns": 20,
+  "rows": {
+    "employer": {
+      "name": "Employer paying salaries",
+      "accounts": 100,
+      "is_mule": false,
+      "listed": 0.54,
+      "by_rules": 0.21,
+      "by_normal": 0.54,
+      "by_model": 0.0,
+      "range": [
+        0.44264685393523856,
+        0.6343935614666815
+      ],
+      "met": false
+    },
+    "shop": {
+      "name": "Busy shop",
+      "accounts": 100,
+      "is_mule": false,
+      "listed": 0.0,
+      "by_rules": 0.0,
+      "by_normal": 0.0,
+      "by_model": 0.03,
+      "range": [
+        0.0,
+        0.03699480747600191
+      ],
+      "met": true
+    },
+    "school": {
+      "name": "School collecting fees",
+      "accounts": 100,
+      "is_mule": false,
+      "listed": 0.0,
+      "by_rules": 0.0,
+      "by_normal": 0.0,
+      "by_model": 0.35,
+      "range": [
+        0.0,
+        0.03699480747600191
+      ],
+      "met": true
+    },
+    "agent": {
+      "name": "POS agent",
+      "accounts": 100,
+      "is_mule": false,
+      "listed": 0.99,
+      "by_rules": 0.99,
+      "by_normal": 0.97,
+      "by_model": 0.79,
+      "range": [
+        0.9455124752390653,
+        0.9982326134344526
+      ],
+      "met": false
+    },
+    "landlord": {
+      "name": "Landlord",
+      "accounts": 100,
+      "is_mule": false,
+      "listed": 0.0,
+      "by_rules": 0.0,
+      "by_normal": 0.0,
+      "by_model": 0.83,
+      "range": [
+        0.0,
+        0.03699480747600191
+      ],
+      "met": true
+    },
+    "savings_group": {
+      "name": "Rotating savings group (ajo or esusu)",
+      "accounts": 100,
+      "is_mule": false,
+      "listed": 0.86,
+      "by_rules": 0.79,
+      "by_normal": 0.77,
+      "by_model": 0.0,
+      "range": [
+        0.7786263961619276,
+        0.914737342455351
+      ],
+      "met": false
+    },
+    "collector": {
+      "name": "Mule: collects from many, sends on",
+      "accounts": 100,
+      "is_mule": true,
+      "listed": 1.0,
+      "by_rules": 0.99,
+      "by_normal": 1.0,
+      "by_model": 0.01,
+      "range": [
+        0.9630051925239981,
+        0.9999999999999999
+      ],
+      "met": true
+    },
+    "chain": {
+      "name": "Mule: one step in a chain",
+      "accounts": 100,
+      "is_mule": true,
+      "listed": 0.88,
+      "by_rules": 0.84,
+      "by_normal": 0.62,
+      "by_model": 0.0,
+      "range": [
+        0.8018773199709163,
+        0.9300066263473222
+      ],
+      "met": true
+    },
+    "sleeper": {
+      "name": "Mule: old account wakes up",
+      "accounts": 100,
+      "is_mule": true,
+      "listed": 1.0,
+      "by_rules": 1.0,
+      "by_normal": 0.92,
+      "by_model": 0.0,
+      "range": [
+        0.9630051925239981,
+        0.9999999999999999
+      ],
+      "met": true
+    },
+    "person": {
+      "name": "Normal people",
+      "accounts": 6000,
+      "is_mule": false,
+      "listed": 0.008333333333333333,
+      "by_rules": 0.008333333333333333,
+      "by_normal": 0.0,
+      "by_model": 0.06266666666666666,
+      "range": [
+        0.006327007904265668,
+        0.010968851466840991
+      ],
+      "met": null
+    }
+  }
+}
