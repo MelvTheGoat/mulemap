@@ -1,0 +1,1943 @@
+{
+  "false_alarms_per_1000": 1,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "no_named_type": 1968,
+  "views": {
+    "without_type": {
+      "all": {
+        "BIPARTITE": {
+          "transfers": 74,
+          "cases": 21,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.15464382326420195
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.15464382326420195
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.15464382326420195
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.15464382326420195
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "saw": {
+            "transfers_found": 0.7162162162162162,
+            "transfers_range": [
+              0.5023650762143622,
+              0.8631943515632802
+            ],
+            "cases_found": 0.9047619047619048,
+            "cases_range": [
+              0.7108541613925933,
+              0.9734817912030528
+            ],
+            "seeds_low": 0.6756756756756757,
+            "seeds_high": 0.7702702702702703
+          },
+          "never_saw": {
+            "transfers_found": 0.6756756756756758,
+            "transfers_range": [
+              0.4624268111933414,
+              0.8345902238759932
+            ],
+            "cases_found": 0.9047619047619048,
+            "cases_range": [
+              0.7108541613925933,
+              0.9734817912030528
+            ],
+            "seeds_low": 0.6351351351351351,
+            "seeds_high": 0.7162162162162162
+          }
+        },
+        "CYCLE": {
+          "transfers": 109,
+          "cases": 25,
+          "rules": {
+            "transfers_found": 0.03669724770642202,
+            "transfers_range": [
+              0.006121407888698721,
+              0.19069369201287056
+            ],
+            "cases_found": 0.12,
+            "cases_range": [
+              0.04166741357068093,
+              0.2995619218337349
+            ],
+            "seeds_low": 0.03669724770642202,
+            "seeds_high": 0.03669724770642202
+          },
+          "normal": {
+            "transfers_found": 0.045871559633027525,
+            "transfers_range": [
+              0.00895096832502884,
+              0.20376878306363808
+            ],
+            "cases_found": 0.16,
+            "cases_range": [
+              0.06403347608577989,
+              0.34654013980238163
+            ],
+            "seeds_low": 0.045871559633027525,
+            "seeds_high": 0.045871559633027525
+          },
+          "saw": {
+            "transfers_found": 0.7186544342507645,
+            "transfers_range": [
+              0.5228593815210756,
+              0.8562014789214181
+            ],
+            "cases_found": 0.88,
+            "cases_range": [
+              0.7004380781662651,
+              0.9583325864293191
+            ],
+            "seeds_low": 0.6330275229357798,
+            "seeds_high": 0.7981651376146789
+          },
+          "never_saw": {
+            "transfers_found": 0.6941896024464832,
+            "transfers_range": [
+              0.4981908854257351,
+              0.838457571051165
+            ],
+            "cases_found": 0.8666666666666667,
+            "cases_range": [
+              0.6844982297773028,
+              0.9511576746570329
+            ],
+            "seeds_low": 0.6697247706422018,
+            "seeds_high": 0.7155963302752294
+          }
+        },
+        "FAN-IN": {
+          "transfers": 137,
+          "cases": 20,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.16113012549493322
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.16113012549493322
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.16113012549493322
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.16113012549493322
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "saw": {
+            "transfers_found": 0.7493917274939172,
+            "transfers_range": [
+              0.530669703799078,
+              0.8877447104917704
+            ],
+            "cases_found": 0.9166666666666666,
+            "cases_range": [
+              0.7198525853500046,
+              0.9792056434042176
+            ],
+            "seeds_low": 0.6788321167883211,
+            "seeds_high": 0.8175182481751825
+          },
+          "never_saw": {
+            "transfers_found": 0.7323600973236011,
+            "transfers_range": [
+              0.5133030098122818,
+              0.8765367615513869
+            ],
+            "cases_found": 0.9166666666666666,
+            "cases_range": [
+              0.7198525853500046,
+              0.9792056434042176
+            ],
+            "seeds_low": 0.7007299270072993,
+            "seeds_high": 0.7737226277372263
+          }
+        },
+        "FAN-OUT": {
+          "transfers": 140,
+          "cases": 21,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.15464382326420195
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.15464382326420195
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.15464382326420195
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.15464382326420195
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "saw": {
+            "transfers_found": 0.7595238095238095,
+            "transfers_range": [
+              0.5466011400236889,
+              0.8921789707582252
+            ],
+            "cases_found": 0.9206349206349206,
+            "cases_range": [
+              0.7309646379448096,
+              0.980208018674195
+            ],
+            "seeds_low": 0.7214285714285714,
+            "seeds_high": 0.7785714285714286
+          },
+          "never_saw": {
+            "transfers_found": 0.6666666666666666,
+            "transfers_range": [
+              0.45373075657210293,
+              0.8280546356731631
+            ],
+            "cases_found": 0.9206349206349206,
+            "cases_range": [
+              0.7309646379448096,
+              0.980208018674195
+            ],
+            "seeds_low": 0.6428571428571429,
+            "seeds_high": 0.7
+          }
+        },
+        "GATHER-SCATTER": {
+          "transfers": 396,
+          "cases": 39,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.08966985360023902
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.08966985360023902
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.007575757575757576,
+            "transfers_range": [
+              0.00050746075877528,
+              0.10295527384752072
+            ],
+            "cases_found": 0.025641025641025644,
+            "cases_range": [
+              0.00454058606523737,
+              0.13181286478627147
+            ],
+            "seeds_low": 0.007575757575757576,
+            "seeds_high": 0.007575757575757576
+          },
+          "saw": {
+            "transfers_found": 0.8249158249158249,
+            "transfers_range": [
+              0.6783079166774213,
+              0.9132534242490227
+            ],
+            "cases_found": 1.0,
+            "cases_range": [
+              0.9103301463997611,
+              1.0
+            ],
+            "seeds_low": 0.7904040404040404,
+            "seeds_high": 0.8636363636363636
+          },
+          "never_saw": {
+            "transfers_found": 0.7693602693602694,
+            "transfers_range": [
+              0.6167744465198743,
+              0.8736391003621518
+            ],
+            "cases_found": 0.9914529914529915,
+            "cases_range": [
+              0.8954047395161256,
+              0.9993642077998789
+            ],
+            "seeds_low": 0.7525252525252525,
+            "seeds_high": 0.7853535353535354
+          }
+        },
+        "RANDOM": {
+          "transfers": 86,
+          "cases": 17,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.18432366037156456
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.18432366037156456
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.011627906976744186,
+            "transfers_range": [
+              0.0005439542895213922,
+              0.20274892328270444
+            ],
+            "cases_found": 0.0588235294117647,
+            "cases_range": [
+              0.010460130645164267,
+              0.26982545203562797
+            ],
+            "seeds_low": 0.011627906976744186,
+            "seeds_high": 0.011627906976744186
+          },
+          "saw": {
+            "transfers_found": 0.689922480620155,
+            "transfers_range": [
+              0.45327756883923803,
+              0.8565529787715629
+            ],
+            "cases_found": 0.9803921568627452,
+            "cases_range": [
+              0.7851486509221114,
+              0.9985403812699151
+            ],
+            "seeds_low": 0.6627906976744186,
+            "seeds_high": 0.7325581395348837
+          },
+          "never_saw": {
+            "transfers_found": 0.7054263565891473,
+            "transfers_range": [
+              0.4682219785319157,
+              0.8669008586797671
+            ],
+            "cases_found": 0.9803921568627452,
+            "cases_range": [
+              0.7851486509221114,
+              0.9985403812699151
+            ],
+            "seeds_low": 0.686046511627907,
+            "seeds_high": 0.7325581395348837
+          }
+        },
+        "SCATTER-GATHER": {
+          "transfers": 252,
+          "cases": 23,
+          "rules": {
+            "transfers_found": 0.01984126984126984,
+            "transfers_range": [
+              0.0019254274838380742,
+              0.1751988278771841
+            ],
+            "cases_found": 0.21739130434782608,
+            "cases_range": [
+              0.09663835601719065,
+              0.4190388018273492
+            ],
+            "seeds_low": 0.01984126984126984,
+            "seeds_high": 0.01984126984126984
+          },
+          "normal": {
+            "transfers_found": 0.031746031746031744,
+            "transfers_range": [
+              0.0044732380357367235,
+              0.19305289529154107
+            ],
+            "cases_found": 0.2608695652173913,
+            "cases_range": [
+              0.1254844588924897,
+              0.4647039054375056
+            ],
+            "seeds_low": 0.031746031746031744,
+            "seeds_high": 0.031746031746031744
+          },
+          "saw": {
+            "transfers_found": 0.7645502645502645,
+            "transfers_range": [
+              0.5617715781853994,
+              0.8916034877313928
+            ],
+            "cases_found": 1.0,
+            "cases_range": [
+              0.8568788745827374,
+              1.0
+            ],
+            "seeds_low": 0.7182539682539683,
+            "seeds_high": 0.8095238095238095
+          },
+          "never_saw": {
+            "transfers_found": 0.7156084656084656,
+            "transfers_range": [
+              0.5113166861732927,
+              0.858183992548893
+            ],
+            "cases_found": 1.0,
+            "cases_range": [
+              0.8568788745827374,
+              1.0
+            ],
+            "seeds_low": 0.7023809523809523,
+            "seeds_high": 0.7301587301587301
+          }
+        },
+        "STACK": {
+          "transfers": 140,
+          "cases": 26,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.12873304380462175
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.12873304380462175
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.007142857142857143,
+            "transfers_range": [
+              0.0003155692715009206,
+              0.14086414533591193
+            ],
+            "cases_found": 0.038461538461538464,
+            "cases_range": [
+              0.0068218089769898765,
+              0.18893176991958405
+            ],
+            "seeds_low": 0.007142857142857143,
+            "seeds_high": 0.007142857142857143
+          },
+          "saw": {
+            "transfers_found": 0.6666666666666666,
+            "transfers_range": [
+              0.4747186907309824,
+              0.8157036280008103
+            ],
+            "cases_found": 0.9487179487179488,
+            "cases_range": [
+              0.792973932793867,
+              0.9889323099455751
+            ],
+            "seeds_low": 0.6071428571428571,
+            "seeds_high": 0.7428571428571429
+          },
+          "never_saw": {
+            "transfers_found": 0.6238095238095238,
+            "transfers_range": [
+              0.43333183917990836,
+              0.7824104547351376
+            ],
+            "cases_found": 0.9487179487179488,
+            "cases_range": [
+              0.792973932793867,
+              0.9889323099455751
+            ],
+            "seeds_low": 0.6071428571428571,
+            "seeds_high": 0.6428571428571429
+          }
+        }
+      },
+      "without_last_days": {
+        "BIPARTITE": {
+          "transfers": 52,
+          "cases": 17,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.18432366037156456
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.18432366037156456
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.18432366037156456
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.18432366037156456
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "saw": {
+            "transfers_found": 0.7628205128205128,
+            "transfers_range": [
+              0.5254435417452948,
+              0.9033094060081134
+            ],
+            "cases_found": 0.9607843137254902,
+            "cases_range": [
+              0.7568609293618542,
+              0.994840795393763
+            ],
+            "seeds_low": 0.7307692307692307,
+            "seeds_high": 0.8076923076923077
+          },
+          "never_saw": {
+            "transfers_found": 0.7243589743589745,
+            "transfers_range": [
+              0.48675743986654985,
+              0.8792511740692867
+            ],
+            "cases_found": 0.9607843137254902,
+            "cases_range": [
+              0.7568609293618542,
+              0.994840795393763
+            ],
+            "seeds_low": 0.6730769230769231,
+            "seeds_high": 0.75
+          }
+        },
+        "CYCLE": {
+          "transfers": 65,
+          "cases": 25,
+          "rules": {
+            "transfers_found": 0.015384615384615385,
+            "transfers_range": [
+              0.0012937879635309402,
+              0.15857358309878075
+            ],
+            "cases_found": 0.04,
+            "cases_range": [
+              0.007096050386699165,
+              0.19544472405022525
+            ],
+            "seeds_low": 0.015384615384615385,
+            "seeds_high": 0.015384615384615385
+          },
+          "normal": {
+            "transfers_found": 0.03076923076923077,
+            "transfers_range": [
+              0.004508281733200906,
+              0.18202996643824376
+            ],
+            "cases_found": 0.08,
+            "cases_range": [
+              0.02221993369109193,
+              0.24966512122957818
+            ],
+            "seeds_low": 0.03076923076923077,
+            "seeds_high": 0.03076923076923077
+          },
+          "saw": {
+            "transfers_found": 0.6512820512820513,
+            "transfers_range": [
+              0.45604101843679923,
+              0.806222606469675
+            ],
+            "cases_found": 0.84,
+            "cases_range": [
+              0.6534598601976183,
+              0.9359665239142201
+            ],
+            "seeds_low": 0.5384615384615384,
+            "seeds_high": 0.7538461538461538
+          },
+          "never_saw": {
+            "transfers_found": 0.6564102564102564,
+            "transfers_range": [
+              0.4610071779257856,
+              0.8101467393503996
+            ],
+            "cases_found": 0.8266666666666668,
+            "cases_range": [
+              0.6383153062511702,
+              0.9279963176994199
+            ],
+            "seeds_low": 0.6307692307692307,
+            "seeds_high": 0.6923076923076923
+          }
+        },
+        "FAN-IN": {
+          "transfers": 71,
+          "cases": 19,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.16818436536845052
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.16818436536845052
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.16818436536845052
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.16818436536845052
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "saw": {
+            "transfers_found": 0.6713615023474179,
+            "transfers_range": [
+              0.4477643603779579,
+              0.8373179932751083
+            ],
+            "cases_found": 0.8596491228070176,
+            "cases_range": [
+              0.6444019939400759,
+              0.9539215327247229
+            ],
+            "seeds_low": 0.5915492957746479,
+            "seeds_high": 0.7323943661971831
+          },
+          "never_saw": {
+            "transfers_found": 0.647887323943662,
+            "transfers_range": [
+              0.4255651939531653,
+              0.8204647824871523
+            ],
+            "cases_found": 0.8596491228070176,
+            "cases_range": [
+              0.6444019939400759,
+              0.9539215327247229
+            ],
+            "seeds_low": 0.5915492957746479,
+            "seeds_high": 0.704225352112676
+          }
+        },
+        "FAN-OUT": {
+          "transfers": 74,
+          "cases": 20,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.16113012549493322
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.16113012549493322
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.16113012549493322
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.16113012549493322
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "saw": {
+            "transfers_found": 0.6891891891891891,
+            "transfers_range": [
+              0.47043787470160603,
+              0.8469723480840949
+            ],
+            "cases_found": 0.8833333333333333,
+            "cases_range": [
+              0.6786666065545702,
+              0.9644669638993143
+            ],
+            "seeds_low": 0.6351351351351351,
+            "seeds_high": 0.7432432432432432
+          },
+          "never_saw": {
+            "transfers_found": 0.6576576576576576,
+            "transfers_range": [
+              0.4401011336777493,
+              0.8244073853103348
+            ],
+            "cases_found": 0.9166666666666666,
+            "cases_range": [
+              0.7198525853500046,
+              0.9792056434042176
+            ],
+            "seeds_low": 0.6351351351351351,
+            "seeds_high": 0.6756756756756757
+          }
+        },
+        "GATHER-SCATTER": {
+          "transfers": 145,
+          "cases": 38,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.09181293258383999
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.09181293258383999
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.09181293258383999
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.09181293258383999
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "saw": {
+            "transfers_found": 0.7977011494252874,
+            "transfers_range": [
+              0.6456153565734785,
+              0.8951213111524651
+            ],
+            "cases_found": 0.8859649122807017,
+            "cases_range": [
+              0.7479042176509905,
+              0.9531524659685013
+            ],
+            "seeds_low": 0.7517241379310344,
+            "seeds_high": 0.8413793103448276
+          },
+          "never_saw": {
+            "transfers_found": 0.7494252873563219,
+            "transfers_range": [
+              0.5932367527037823,
+              0.8598128878233595
+            ],
+            "cases_found": 0.8859649122807017,
+            "cases_range": [
+              0.7479042176509905,
+              0.9531524659685013
+            ],
+            "seeds_low": 0.7379310344827587,
+            "seeds_high": 0.7586206896551724
+          }
+        },
+        "RANDOM": {
+          "transfers": 45,
+          "cases": 17,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.18432366037156456
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.18432366037156456
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.022222222222222223,
+            "transfers_range": [
+              0.0018415168539065718,
+              0.21873442527892178
+            ],
+            "cases_found": 0.0588235294117647,
+            "cases_range": [
+              0.010460130645164267,
+              0.26982545203562797
+            ],
+            "seeds_low": 0.022222222222222223,
+            "seeds_high": 0.022222222222222223
+          },
+          "saw": {
+            "transfers_found": 0.6814814814814815,
+            "transfers_range": [
+              0.44522702052919627,
+              0.8508332805211248
+            ],
+            "cases_found": 0.8823529411764706,
+            "cases_range": [
+              0.6566315750229009,
+              0.967120919987079
+            ],
+            "seeds_low": 0.6444444444444445,
+            "seeds_high": 0.7333333333333333
+          },
+          "never_saw": {
+            "transfers_found": 0.7111111111111111,
+            "transfers_range": [
+              0.47375388698232335,
+              0.8706427897496828
+            ],
+            "cases_found": 0.9019607843137255,
+            "cases_range": [
+              0.6802597912291312,
+              0.9754800112172582
+            ],
+            "seeds_low": 0.6888888888888889,
+            "seeds_high": 0.7555555555555555
+          }
+        },
+        "SCATTER-GATHER": {
+          "transfers": 123,
+          "cases": 23,
+          "rules": {
+            "transfers_found": 0.008130081300813009,
+            "transfers_range": [
+              0.00036146027427184924,
+              0.15669265497360452
+            ],
+            "cases_found": 0.043478260869565216,
+            "cases_range": [
+              0.0077164669621267445,
+              0.20991586494059142
+            ],
+            "seeds_low": 0.008130081300813009,
+            "seeds_high": 0.008130081300813009
+          },
+          "normal": {
+            "transfers_found": 0.04065040650406504,
+            "transfers_range": [
+              0.006876585722200318,
+              0.2059094888481305
+            ],
+            "cases_found": 0.13043478260869565,
+            "cases_range": [
+              0.04537576514344702,
+              0.32127897973018194
+            ],
+            "seeds_low": 0.04065040650406504,
+            "seeds_high": 0.04065040650406504
+          },
+          "saw": {
+            "transfers_found": 0.7289972899728997,
+            "transfers_range": [
+              0.5249068519477323,
+              0.8675390282812178
+            ],
+            "cases_found": 0.9855072463768115,
+            "cases_range": [
+              0.8331202997795225,
+              0.9989215059747297
+            ],
+            "seeds_low": 0.6829268292682927,
+            "seeds_high": 0.7560975609756098
+          },
+          "never_saw": {
+            "transfers_found": 0.6964769647696477,
+            "transfers_range": [
+              0.4921579737942027,
+              0.8445559471122931
+            ],
+            "cases_found": 0.9855072463768115,
+            "cases_range": [
+              0.8331202997795225,
+              0.9989215059747297
+            ],
+            "seeds_low": 0.6666666666666666,
+            "seeds_high": 0.7398373983739838
+          }
+        },
+        "STACK": {
+          "transfers": 107,
+          "cases": 23,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.14312112541726274
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.14312112541726274
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.009345794392523364,
+            "transfers_range": [
+              0.0004717027598967055,
+              0.15866585021966018
+            ],
+            "cases_found": 0.043478260869565216,
+            "cases_range": [
+              0.0077164669621267445,
+              0.20991586494059142
+            ],
+            "seeds_low": 0.009345794392523364,
+            "seeds_high": 0.009345794392523364
+          },
+          "saw": {
+            "transfers_found": 0.6355140186915887,
+            "transfers_range": [
+              0.43301213427232493,
+              0.7992260653809402
+            ],
+            "cases_found": 0.9565217391304347,
+            "cases_range": [
+              0.7900841350594084,
+              0.9922835330378733
+            ],
+            "seeds_low": 0.5700934579439252,
+            "seeds_high": 0.6915887850467289
+          },
+          "never_saw": {
+            "transfers_found": 0.5981308411214953,
+            "transfers_range": [
+              0.39807730947836134,
+              0.7700951799257272
+            ],
+            "cases_found": 0.9855072463768115,
+            "cases_range": [
+              0.8331202997795225,
+              0.9989215059747297
+            ],
+            "seeds_low": 0.5887850467289719,
+            "seeds_high": 0.6074766355140186
+          }
+        }
+      }
+    },
+    "with_type": {
+      "all": {
+        "BIPARTITE": {
+          "transfers": 74,
+          "cases": 21,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.15464382326420195
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.15464382326420195
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.15464382326420195
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.15464382326420195
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "saw": {
+            "transfers_found": 0.7522522522522523,
+            "transfers_range": [
+              0.5390519958733191,
+              0.8874340032005972
+            ],
+            "cases_found": 0.9365079365079364,
+            "cases_range": [
+              0.7517360214808153,
+              0.9862733391615479
+            ],
+            "seeds_low": 0.6351351351351351,
+            "seeds_high": 0.8243243243243243
+          },
+          "never_saw": {
+            "transfers_found": 0.7297297297297298,
+            "transfers_range": [
+              0.5159855201597408,
+              0.8724213718540044
+            ],
+            "cases_found": 0.9206349206349206,
+            "cases_range": [
+              0.7309646379448096,
+              0.980208018674195
+            ],
+            "seeds_low": 0.6216216216216216,
+            "seeds_high": 0.8243243243243243
+          }
+        },
+        "CYCLE": {
+          "transfers": 109,
+          "cases": 25,
+          "rules": {
+            "transfers_found": 0.03669724770642202,
+            "transfers_range": [
+              0.006121407888698721,
+              0.19069369201287056
+            ],
+            "cases_found": 0.12,
+            "cases_range": [
+              0.04166741357068093,
+              0.2995619218337349
+            ],
+            "seeds_low": 0.03669724770642202,
+            "seeds_high": 0.03669724770642202
+          },
+          "normal": {
+            "transfers_found": 0.045871559633027525,
+            "transfers_range": [
+              0.00895096832502884,
+              0.20376878306363808
+            ],
+            "cases_found": 0.16,
+            "cases_range": [
+              0.06403347608577989,
+              0.34654013980238163
+            ],
+            "seeds_low": 0.045871559633027525,
+            "seeds_high": 0.045871559633027525
+          },
+          "saw": {
+            "transfers_found": 0.8012232415902142,
+            "transfers_range": [
+              0.6100277174145322,
+              0.9121750064118405
+            ],
+            "cases_found": 0.9066666666666666,
+            "cases_range": [
+              0.7333136793411141,
+              0.971686505576967
+            ],
+            "seeds_low": 0.7155963302752294,
+            "seeds_high": 0.8623853211009175
+          },
+          "never_saw": {
+            "transfers_found": 0.7889908256880734,
+            "transfers_range": [
+              0.5966905792023078,
+              0.9043059426412678
+            ],
+            "cases_found": 0.9333333333333332,
+            "cases_range": [
+              0.7678224370160471,
+              0.983407268224531
+            ],
+            "seeds_low": 0.7522935779816514,
+            "seeds_high": 0.8256880733944955
+          }
+        },
+        "FAN-IN": {
+          "transfers": 137,
+          "cases": 20,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.16113012549493322
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.16113012549493322
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.16113012549493322
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.16113012549493322
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "saw": {
+            "transfers_found": 0.8515815085158152,
+            "transfers_range": [
+              0.6413910022959889,
+              0.948471269557939
+            ],
+            "cases_found": 0.9833333333333334,
+            "cases_range": [
+              0.8121479867296163,
+              0.9987595586252814
+            ],
+            "seeds_low": 0.7737226277372263,
+            "seeds_high": 0.8978102189781022
+          },
+          "never_saw": {
+            "transfers_found": 0.8564476885644768,
+            "transfers_range": [
+              0.6469972158958689,
+              0.9510292396515386
+            ],
+            "cases_found": 0.9833333333333334,
+            "cases_range": [
+              0.8121479867296163,
+              0.9987595586252814
+            ],
+            "seeds_low": 0.8175182481751825,
+            "seeds_high": 0.8832116788321168
+          }
+        },
+        "FAN-OUT": {
+          "transfers": 140,
+          "cases": 21,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.15464382326420195
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.15464382326420195
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.15464382326420195
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.15464382326420195
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "saw": {
+            "transfers_found": 0.8928571428571428,
+            "transfers_range": [
+              0.6961459405087618,
+              0.968062484069365
+            ],
+            "cases_found": 0.9682539682539683,
+            "cases_range": [
+              0.7958560936394703,
+              0.9958266750496103
+            ],
+            "seeds_low": 0.8428571428571429,
+            "seeds_high": 0.9214285714285714
+          },
+          "never_saw": {
+            "transfers_found": 0.8095238095238096,
+            "transfers_range": [
+              0.5999901346072671,
+              0.923325593848227
+            ],
+            "cases_found": 0.9365079365079364,
+            "cases_range": [
+              0.7517360214808153,
+              0.9862733391615479
+            ],
+            "seeds_low": 0.7357142857142858,
+            "seeds_high": 0.85
+          }
+        },
+        "GATHER-SCATTER": {
+          "transfers": 396,
+          "cases": 39,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.08966985360023902
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.08966985360023902
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.007575757575757576,
+            "transfers_range": [
+              0.00050746075877528,
+              0.10295527384752072
+            ],
+            "cases_found": 0.025641025641025644,
+            "cases_range": [
+              0.00454058606523737,
+              0.13181286478627147
+            ],
+            "seeds_low": 0.007575757575757576,
+            "seeds_high": 0.007575757575757576
+          },
+          "saw": {
+            "transfers_found": 0.8930976430976432,
+            "transfers_range": [
+              0.7588352320384408,
+              0.9568620379425161
+            ],
+            "cases_found": 0.9914529914529915,
+            "cases_range": [
+              0.8954047395161256,
+              0.9993642077998789
+            ],
+            "seeds_low": 0.8333333333333334,
+            "seeds_high": 0.9267676767676768
+          },
+          "never_saw": {
+            "transfers_found": 0.8897306397306398,
+            "transfers_range": [
+              0.7546895397804202,
+              0.9548775608645116
+            ],
+            "cases_found": 1.0,
+            "cases_range": [
+              0.9103301463997611,
+              1.0
+            ],
+            "seeds_low": 0.8762626262626263,
+            "seeds_high": 0.898989898989899
+          }
+        },
+        "RANDOM": {
+          "transfers": 86,
+          "cases": 17,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.18432366037156456
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.18432366037156456
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.011627906976744186,
+            "transfers_range": [
+              0.0005439542895213922,
+              0.20274892328270444
+            ],
+            "cases_found": 0.0588235294117647,
+            "cases_range": [
+              0.010460130645164267,
+              0.26982545203562797
+            ],
+            "seeds_low": 0.011627906976744186,
+            "seeds_high": 0.011627906976744186
+          },
+          "saw": {
+            "transfers_found": 0.7945736434108527,
+            "transfers_range": [
+              0.5585224273704861,
+              0.9220310750462666
+            ],
+            "cases_found": 0.9803921568627452,
+            "cases_range": [
+              0.7851486509221114,
+              0.9985403812699151
+            ],
+            "seeds_low": 0.6976744186046512,
+            "seeds_high": 0.8488372093023255
+          },
+          "never_saw": {
+            "transfers_found": 0.7945736434108527,
+            "transfers_range": [
+              0.5585224273704861,
+              0.9220310750462666
+            ],
+            "cases_found": 0.9803921568627452,
+            "cases_range": [
+              0.7851486509221114,
+              0.9985403812699151
+            ],
+            "seeds_low": 0.7209302325581395,
+            "seeds_high": 0.8488372093023255
+          }
+        },
+        "SCATTER-GATHER": {
+          "transfers": 252,
+          "cases": 23,
+          "rules": {
+            "transfers_found": 0.01984126984126984,
+            "transfers_range": [
+              0.0019254274838380742,
+              0.1751988278771841
+            ],
+            "cases_found": 0.21739130434782608,
+            "cases_range": [
+              0.09663835601719065,
+              0.4190388018273492
+            ],
+            "seeds_low": 0.01984126984126984,
+            "seeds_high": 0.01984126984126984
+          },
+          "normal": {
+            "transfers_found": 0.031746031746031744,
+            "transfers_range": [
+              0.0044732380357367235,
+              0.19305289529154107
+            ],
+            "cases_found": 0.2608695652173913,
+            "cases_range": [
+              0.1254844588924897,
+              0.4647039054375056
+            ],
+            "seeds_low": 0.031746031746031744,
+            "seeds_high": 0.031746031746031744
+          },
+          "saw": {
+            "transfers_found": 0.8994708994708995,
+            "transfers_range": [
+              0.7149790401417594,
+              0.9696173093925969
+            ],
+            "cases_found": 0.9710144927536232,
+            "cases_range": [
+              0.8110140952990595,
+              0.9961906416267073
+            ],
+            "seeds_low": 0.8373015873015873,
+            "seeds_high": 0.9325396825396826
+          },
+          "never_saw": {
+            "transfers_found": 0.8849206349206349,
+            "transfers_range": [
+              0.6971283021825472,
+              0.9625324187263855
+            ],
+            "cases_found": 1.0,
+            "cases_range": [
+              0.8568788745827374,
+              1.0
+            ],
+            "seeds_low": 0.8571428571428571,
+            "seeds_high": 0.9007936507936508
+          }
+        },
+        "STACK": {
+          "transfers": 140,
+          "cases": 26,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.12873304380462175
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.12873304380462175
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.007142857142857143,
+            "transfers_range": [
+              0.0003155692715009206,
+              0.14086414533591193
+            ],
+            "cases_found": 0.038461538461538464,
+            "cases_range": [
+              0.0068218089769898765,
+              0.18893176991958405
+            ],
+            "seeds_low": 0.007142857142857143,
+            "seeds_high": 0.007142857142857143
+          },
+          "saw": {
+            "transfers_found": 0.719047619047619,
+            "transfers_range": [
+              0.5271370866806867,
+              0.854560817938241
+            ],
+            "cases_found": 0.9615384615384616,
+            "cases_range": [
+              0.811068230080416,
+              0.9931781910230102
+            ],
+            "seeds_low": 0.6,
+            "seeds_high": 0.7785714285714286
+          },
+          "never_saw": {
+            "transfers_found": 0.7309523809523809,
+            "transfers_range": [
+              0.5393548341449537,
+              0.8630875218119591
+            ],
+            "cases_found": 0.9615384615384616,
+            "cases_range": [
+              0.811068230080416,
+              0.9931781910230102
+            ],
+            "seeds_low": 0.6285714285714286,
+            "seeds_high": 0.7857142857142857
+          }
+        }
+      },
+      "without_last_days": {
+        "BIPARTITE": {
+          "transfers": 52,
+          "cases": 17,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.18432366037156456
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.18432366037156456
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.18432366037156456
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.18432366037156456
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "saw": {
+            "transfers_found": 0.7884615384615383,
+            "transfers_range": [
+              0.5520689502567567,
+              0.9185135533750327
+            ],
+            "cases_found": 0.9803921568627452,
+            "cases_range": [
+              0.7851486509221114,
+              0.9985403812699151
+            ],
+            "seeds_low": 0.7115384615384616,
+            "seeds_high": 0.8269230769230769
+          },
+          "never_saw": {
+            "transfers_found": 0.7756410256410257,
+            "transfers_range": [
+              0.5386679572097087,
+              0.9109997684828904
+            ],
+            "cases_found": 0.9803921568627452,
+            "cases_range": [
+              0.7851486509221114,
+              0.9985403812699151
+            ],
+            "seeds_low": 0.6923076923076923,
+            "seeds_high": 0.8461538461538461
+          }
+        },
+        "CYCLE": {
+          "transfers": 65,
+          "cases": 25,
+          "rules": {
+            "transfers_found": 0.015384615384615385,
+            "transfers_range": [
+              0.0012937879635309402,
+              0.15857358309878075
+            ],
+            "cases_found": 0.04,
+            "cases_range": [
+              0.007096050386699165,
+              0.19544472405022525
+            ],
+            "seeds_low": 0.015384615384615385,
+            "seeds_high": 0.015384615384615385
+          },
+          "normal": {
+            "transfers_found": 0.03076923076923077,
+            "transfers_range": [
+              0.004508281733200906,
+              0.18202996643824376
+            ],
+            "cases_found": 0.08,
+            "cases_range": [
+              0.02221993369109193,
+              0.24966512122957818
+            ],
+            "seeds_low": 0.03076923076923077,
+            "seeds_high": 0.03076923076923077
+          },
+          "saw": {
+            "transfers_found": 0.7846153846153846,
+            "transfers_range": [
+              0.5919588197631055,
+              0.9014524067558544
+            ],
+            "cases_found": 0.8933333333333334,
+            "cases_range": [
+              0.7166972976673062,
+              0.9651881270895267
+            ],
+            "seeds_low": 0.6923076923076923,
+            "seeds_high": 0.8307692307692308
+          },
+          "never_saw": {
+            "transfers_found": 0.7743589743589744,
+            "transfers_range": [
+              0.5809444095899646,
+              0.8946862321895733
+            ],
+            "cases_found": 0.8933333333333334,
+            "cases_range": [
+              0.7166972976673062,
+              0.9651881270895267
+            ],
+            "seeds_low": 0.7384615384615385,
+            "seeds_high": 0.8
+          }
+        },
+        "FAN-IN": {
+          "transfers": 71,
+          "cases": 19,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.16818436536845052
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.16818436536845052
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.16818436536845052
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.16818436536845052
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "saw": {
+            "transfers_found": 0.784037558685446,
+            "transfers_range": [
+              0.5608831242333244,
+              0.911650640040936
+            ],
+            "cases_found": 0.9473684210526315,
+            "cases_range": [
+              0.7536078466345479,
+              0.99064824750947
+            ],
+            "seeds_low": 0.7323943661971831,
+            "seeds_high": 0.8169014084507042
+          },
+          "never_saw": {
+            "transfers_found": 0.7746478873239436,
+            "transfers_range": [
+              0.5509927437727699,
+              0.905920069616391
+            ],
+            "cases_found": 0.9298245614035087,
+            "cases_range": [
+              0.7302556357202975,
+              0.9848139449278764
+            ],
+            "seeds_low": 0.7183098591549296,
+            "seeds_high": 0.8028169014084507
+          }
+        },
+        "FAN-OUT": {
+          "transfers": 74,
+          "cases": 20,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.16113012549493322
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.16113012549493322
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.16113012549493322
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.16113012549493322
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "saw": {
+            "transfers_found": 0.8288288288288288,
+            "transfers_range": [
+              0.6156349931568499,
+              0.9360542035897255
+            ],
+            "cases_found": 0.9500000000000001,
+            "cases_range": [
+              0.7638641064874334,
+              0.9911187805671269
+            ],
+            "seeds_low": 0.7702702702702703,
+            "seeds_high": 0.8648648648648649
+          },
+          "never_saw": {
+            "transfers_found": 0.7567567567567567,
+            "transfers_range": [
+              0.5382647472569517,
+              0.892506269380785
+            ],
+            "cases_found": 0.9166666666666666,
+            "cases_range": [
+              0.7198525853500046,
+              0.9792056434042176
+            ],
+            "seeds_low": 0.7027027027027027,
+            "seeds_high": 0.7837837837837838
+          }
+        },
+        "GATHER-SCATTER": {
+          "transfers": 145,
+          "cases": 38,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.09181293258383999
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.09181293258383999
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.09181293258383999
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.09181293258383999
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "saw": {
+            "transfers_found": 0.8666666666666667,
+            "transfers_range": [
+              0.7246376811594204,
+              0.941366168279097
+            ],
+            "cases_found": 0.8859649122807017,
+            "cases_range": [
+              0.7479042176509905,
+              0.9531524659685013
+            ],
+            "seeds_low": 0.8068965517241379,
+            "seeds_high": 0.896551724137931
+          },
+          "never_saw": {
+            "transfers_found": 0.8597701149425289,
+            "transfers_range": [
+              0.716463672280184,
+              0.937013458987076
+            ],
+            "cases_found": 0.912280701754386,
+            "cases_range": [
+              0.7807256950441912,
+              0.9681303079129935
+            ],
+            "seeds_low": 0.8551724137931035,
+            "seeds_high": 0.8620689655172413
+          }
+        },
+        "RANDOM": {
+          "transfers": 45,
+          "cases": 17,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.18432366037156456
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.18432366037156456
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.022222222222222223,
+            "transfers_range": [
+              0.0018415168539065718,
+              0.21873442527892178
+            ],
+            "cases_found": 0.0588235294117647,
+            "cases_range": [
+              0.010460130645164267,
+              0.26982545203562797
+            ],
+            "seeds_low": 0.022222222222222223,
+            "seeds_high": 0.022222222222222223
+          },
+          "saw": {
+            "transfers_found": 0.7777777777777777,
+            "transfers_range": [
+              0.5408889731680386,
+              0.9122645488477588
+            ],
+            "cases_found": 0.9019607843137255,
+            "cases_range": [
+              0.6802597912291312,
+              0.9754800112172582
+            ],
+            "seeds_low": 0.7111111111111111,
+            "seeds_high": 0.8222222222222222
+          },
+          "never_saw": {
+            "transfers_found": 0.7851851851851851,
+            "transfers_range": [
+              0.5486269954180586,
+              0.91661062051816
+            ],
+            "cases_found": 0.9019607843137255,
+            "cases_range": [
+              0.6802597912291312,
+              0.9754800112172582
+            ],
+            "seeds_low": 0.7333333333333333,
+            "seeds_high": 0.8222222222222222
+          }
+        },
+        "SCATTER-GATHER": {
+          "transfers": 123,
+          "cases": 23,
+          "rules": {
+            "transfers_found": 0.008130081300813009,
+            "transfers_range": [
+              0.00036146027427184924,
+              0.15669265497360452
+            ],
+            "cases_found": 0.043478260869565216,
+            "cases_range": [
+              0.0077164669621267445,
+              0.20991586494059142
+            ],
+            "seeds_low": 0.008130081300813009,
+            "seeds_high": 0.008130081300813009
+          },
+          "normal": {
+            "transfers_found": 0.04065040650406504,
+            "transfers_range": [
+              0.006876585722200318,
+              0.2059094888481305
+            ],
+            "cases_found": 0.13043478260869565,
+            "cases_range": [
+              0.04537576514344702,
+              0.32127897973018194
+            ],
+            "seeds_low": 0.04065040650406504,
+            "seeds_high": 0.04065040650406504
+          },
+          "saw": {
+            "transfers_found": 0.8753387533875339,
+            "transfers_range": [
+              0.6855933242393711,
+              0.957646372940624
+            ],
+            "cases_found": 0.9855072463768115,
+            "cases_range": [
+              0.8331202997795225,
+              0.9989215059747297
+            ],
+            "seeds_low": 0.8130081300813008,
+            "seeds_high": 0.9105691056910569
+          },
+          "never_saw": {
+            "transfers_found": 0.8672086720867208,
+            "transfers_range": [
+              0.675932143463241,
+              0.9533745638861404
+            ],
+            "cases_found": 1.0,
+            "cases_range": [
+              0.8568788745827374,
+              1.0
+            ],
+            "seeds_low": 0.8455284552845529,
+            "seeds_high": 0.8861788617886179
+          }
+        },
+        "STACK": {
+          "transfers": 107,
+          "cases": 23,
+          "rules": {
+            "transfers_found": 0.0,
+            "transfers_range": [
+              0.0,
+              0.14312112541726274
+            ],
+            "cases_found": 0.0,
+            "cases_range": [
+              0.0,
+              0.14312112541726274
+            ],
+            "seeds_low": 0.0,
+            "seeds_high": 0.0
+          },
+          "normal": {
+            "transfers_found": 0.009345794392523364,
+            "transfers_range": [
+              0.0004717027598967055,
+              0.15866585021966018
+            ],
+            "cases_found": 0.043478260869565216,
+            "cases_range": [
+              0.0077164669621267445,
+              0.20991586494059142
+            ],
+            "seeds_low": 0.009345794392523364,
+            "seeds_high": 0.009345794392523364
+          },
+          "saw": {
+            "transfers_found": 0.6947040498442366,
+            "transfers_range": [
+              0.49039761100120616,
+              0.8432779632132551
+            ],
+            "cases_found": 1.0,
+            "cases_range": [
+              0.8568788745827374,
+              1.0
+            ],
+            "seeds_low": 0.616822429906542,
+            "seeds_high": 0.7383177570093458
+          },
+          "never_saw": {
+            "transfers_found": 0.707165109034268,
+            "transfers_range": [
+              0.502824243124556,
+              0.8522065678396313
+            ],
+            "cases_found": 1.0,
+            "cases_range": [
+              0.8568788745827374,
+              1.0
+            ],
+            "seeds_low": 0.6542056074766355,
+            "seeds_high": 0.7383177570093458
+          }
+        }
+      }
+    }
+  }
+}
