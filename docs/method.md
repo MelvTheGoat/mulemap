@@ -74,6 +74,8 @@ This is a set of 400 small decision trees, made with LightGBM. It learned from t
 
 The file is 331 KB and runs in the browser with a few lines of [our own code](../web/src/model.ts).
 
+**What it looks at most:** whether the two accounts ever dealt with each other before. In IBM's data, laundering is mostly between strangers and normal transfers are mostly between accounts that know each other. [clues.py](../src/mulemap/research/clues.py) measures this. In real life, honest people often pay someone new, so this clue would be weaker.
+
 **Why it is only a second opinion:** it learned from made-up data. We cannot check how right it is on a real file. A score that nobody can check should not decide the order of a list of people.
 
 ## How the list is ordered

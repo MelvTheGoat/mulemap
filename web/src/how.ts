@@ -31,7 +31,7 @@ export function howPage() {
     el("h3", {}, "2. Learned normal"),
     p("We learn how accounts in your file usually behave, and how each account behaves on its other days. Then we ask how rare each account is. If only 1 in 200 accounts passes on money like this one, that is worth a look. This uses no fraud labels, so it can find things that no rule describes."),
     el("h3", {}, "3. A trained model"),
-    p("This is a program that learned from made-up bank data in which the laundering is marked. It asks many small yes-or-no questions about each transfer and adds up the answers."),
+    p("This is a program that learned from made-up bank data in which the laundering is marked. It asks many small yes-or-no questions about each transfer and adds up the answers. What matters most to it is whether the two accounts ever dealt with each other before."),
     p("It is only a second opinion. It learned from made-up data, and we cannot check how right it is on your file. So it never changes the order of the list, and we do not show a chance of fraud."),
 
     h2("Your file stays with you"),
