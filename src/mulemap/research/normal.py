@@ -64,7 +64,7 @@ def main():
     learn = rng.choice(np.flatnonzero(part.train), 200_000, replace=False)
     check = np.flatnonzero(choose & (y | (rng.random(len(y)) < 0.2)))
     fill = np.nan_to_num(part.x, nan=-1.0)
-    forest = IsolationForest(200, max_samples=4096, random_state=1, n_jobs=4).fit(fill[learn])
+    forest = IsolationForest(n_estimators=200, max_samples=4096, random_state=1, n_jobs=4).fit(fill[learn])
     harder = -forest.score_samples(fill[check])
     for name, score in scores.items():
         out[name] = {f"{k}_per_1000": caught(score[check], y[check], ~y[check], k) for k in (1, 10)}
