@@ -12,7 +12,19 @@ dependencies = ["duckdb==1.5.4"]
 mulemap = "mulemap.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = [
+    "pytest>=8",
+    "pytest-xdist>=3.9.0",
+]
+research = [
+    "lightgbm>=4.7.0",
+    "numpy>=2.5.5",
+    "pyarrow>=27.0.0",
+    "scikit-learn>=1.10.0",
+]
+
+[tool.pytest.ini_options]
+addopts = "-n auto"
 
 [build-system]
 requires = ["hatchling"]

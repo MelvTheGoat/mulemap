@@ -21,6 +21,7 @@ def run(tmp_path):
     return _run
 
 
+# A transfer is named by its row in the file. The first transfer is on row 2, below the names.
 def flows(db, account):
     return db.execute(
         "SELECT in_id, out_id, amount::DOUBLE, held_seconds FROM flows WHERE account = ? ORDER BY in_id, out_id",
@@ -38,7 +39,7 @@ def test_oldest_money_leaves_first(run):
         ["2026-01-01 10:00", "M", "C", "120", "NGN"],
     ])
     # The 120 is all of A's 100 and 20 of B's 50. The last 30 never left.
-    assert flows(db, "M") == [(1, 3, 100, 7200), (2, 3, 20, 3600), (2, None, 30, None)]
+    assert flows(db, "M") == [(2, 4, 100, 7200), (3, 4, 20, 3600), (3, None, 30, None)]
 
 
 def test_money_sent_before_any_came_in_is_the_accounts_own(run):
@@ -47,7 +48,7 @@ def test_money_sent_before_any_came_in_is_the_accounts_own(run):
         ["2026-01-01 09:00", "A", "M", "100", "NGN"],
         ["2026-01-01 10:00", "M", "C", "100", "NGN"],
     ])
-    assert flows(db, "M") == [(2, 3, 100, 3600)]
+    assert flows(db, "M") == [(3, 4, 100, 3600)]
 
 
 def test_currencies_are_never_mixed(run):
@@ -55,7 +56,7 @@ def test_currencies_are_never_mixed(run):
         ["2026-01-01 08:00", "A", "M", "100", "USD"],
         ["2026-01-01 09:00", "M", "C", "100", "NGN"],
     ])
-    assert flows(db, "M") == [(1, None, 100, None)]
+    assert flows(db, "M") == [(2, None, 100, None)]
 
 
 def test_same_time_counts_as_in_then_out(run):
@@ -63,7 +64,7 @@ def test_same_time_counts_as_in_then_out(run):
         ["2026-01-01", "M", "C", "100", "NGN"],
         ["2026-01-01", "A", "M", "100", "NGN"],
     ])
-    assert flows(db, "M") == [(2, 1, 100, 0)]
+    assert flows(db, "M") == [(3, 2, 100, 0)]
 
 
 def test_traced_money_adds_up_to_money_in():
