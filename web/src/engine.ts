@@ -19,7 +19,7 @@ import staysSql from "../../src/mulemap/sql/view_stays.sql?raw";
 import modelUrl from "../../src/mulemap/model/trees.json?url";
 import mapSql from "../../src/mulemap/sql/view_map.sql?raw";
 import type { Trees } from "./model";
-import { askHelper, startWorker } from "./worker";
+import { askHelper, loadHelper, startWorker } from "./worker";
 
 const INPUT = "transfers.csv";
 
@@ -88,11 +88,12 @@ export class FileProblem extends Error {}
 
 let connecting: Promise<duckdb.AsyncDuckDBConnection> | undefined;
 let database: duckdb.AsyncDuckDB;
+let tell: Progress = () => {}; // whoever is waiting for the tools right now
 
-async function connect(progress: Progress) {
+async function connect() {
   database = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), startWorker(workerUrl, false));
   await database.instantiate(new URL(wasmUrl, location.href).href, null, (p) => {
-    if (p.bytesTotal > 0) progress("Getting the tools ready. This is slow only the first time.", 0.5 * Math.min(1, p.bytesLoaded / p.bytesTotal));
+    if (p.bytesTotal > 0) tell("Getting the tools ready. This is slow only the first time.", 0.5 * Math.min(1, p.bytesLoaded / p.bytesTotal));
   });
   const db = await database.connect();
   // Stop DuckDB from asking the internet for add-ons.
@@ -101,13 +102,26 @@ async function connect(progress: Progress) {
   return db;
 }
 
-function ready(progress: Progress = () => {}) {
-  connecting ??= connect(progress).catch((error) => {
+function ready(progress?: Progress) {
+  if (progress) tell = progress;
+  connecting ??= connect().catch((error) => {
     connecting = undefined; // let the visitor try again
     throw error;
   });
   return connecting;
 }
+
+let trees: Promise<Trees> | undefined;
+function loadTrees(): Promise<Trees> {
+  trees ??= fetch(new URL(modelUrl, location.href)).then((answer) => {
+    if (!answer.ok) throw new Error(`The model did not load (${answer.status})`);
+    return answer.json() as Promise<Trees>;
+  }).catch((error) => { trees = undefined; throw error; });
+  return trees;
+}
+
+/** Load everything before the visitor adds a file. After this, MuleMap needs no internet at all. */
+export const loadTools = () => Promise.all([ready(), loadTrees(), loadHelper()]);
 
 /** Run one query and turn the answer into plain objects. */
 export async function ask<T = Row>(sql: string, values: unknown[] = []): Promise<T[]> {
@@ -258,9 +272,7 @@ export const getStays = (account: string, currency: string) => ask<Stay>(staysSq
 
 /** The trained model's view: a place for each account. This runs after the list is on the screen. */
 export async function getSecondOpinion(): Promise<Map<string, number>> {
-  const answer = await fetch(new URL(modelUrl, location.href));
-  if (!answer.ok) throw new Error(`The model did not load (${answer.status})`);
-  const trees = (await answer.json()) as Trees;
+  const trees = await loadTrees();
   const db = await ready();
   await db.query(featuresSql);
   const table = await db.query(`SELECT id::DOUBLE AS id, ${trees.features.map((f) => `coalesce(${f}, 'NaN'::FLOAT)::FLOAT AS ${f}`).join(", ")} FROM features ORDER BY id`);

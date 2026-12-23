@@ -16,10 +16,13 @@ export function firstPage(message?: string) {
   const lines = (direction: string, paths: string[]) =>
     svg("svg", { class: `bands ${direction}`, viewBox: "0 0 100 200", preserveAspectRatio: "none", "aria-hidden": "true" },
       ...paths.map((d) => svg("path", { d })));
+  const tools = el("p", { class: "tools", role: "status" }, "Loading the tools");
+  engine.loadTools().then(() => { tools.textContent = "The tools are loaded. You can turn off your internet now, then add your file."; })
+    .catch(() => { tools.textContent = ""; }); // they load again when a file is added, and that shows any problem
   show("MuleMap",
     el("div", { class: "first" },
       el("h1", {}, "Drop in your transfers. See who is moving money for someone else."),
-      el("p", { class: "lead" }, "Nothing leaves your computer. No sign-up, and it is free."),
+      el("p", { class: "lead" }, "Nothing leaves your computer. No sign-up, and it is free. ", el("a", { href: "#/privacy" }, "How we keep your file safe")),
       message && el("p", { class: "problem", role: "alert" }, message),
       el("div", { class: "gate" },
         lines("in", ["M0 8C50 8 50 66 100 66V80C50 80 50 22 0 22Z", "M0 58C50 58 50 82 100 82V90C50 90 50 66 0 66Z",
@@ -27,6 +30,7 @@ export function firstPage(message?: string) {
         el("div", { class: "box" },
           el("label", { class: "drop", for: "file" }, el("strong", {}, "Drop a CSV or Excel file here"), el("span", {}, "or choose a file")),
           picker,
+          tools,
           el("p", { class: "or" }, "No file? The sample has three months of made-up transfers, with mule accounts hidden in it."),
           sample),
         lines("out", ["M0 70C50 70 50 34 100 34V62C50 62 50 98 0 98Z", "M0 100C50 100 50 130 100 130V150C50 150 50 120 0 120Z"])),
