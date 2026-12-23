@@ -5,7 +5,7 @@ from pathlib import Path
 import duckdb
 
 SQL_FOLDER = Path(__file__).parent / "sql"
-STEPS = ["00_settings", "01_clean", "02_trace", "03_signs", "04_rank"]
+STEPS = ["00_settings", "01_clean", "02_trace", "03_signs", "04_normal", "05_rank"]
 ROLES = ["date", "time", "sender", "receiver", "amount", "currency"]
 
 
