@@ -28,6 +28,7 @@ main:focus-visible { outline: none; }
 .skip:focus { left: 1rem; top: 0.5rem; background: var(--card); padding: 0.5rem; z-index: 1; }
 .lead { font-size: 1.2rem; color: var(--soft); }
 
+.top nav { display: flex; gap: 1.5rem; }
 .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; width: 100%; max-width: 62rem; margin: 0 auto; padding: 1rem; font-size: 0.95rem; color: var(--soft); }
 .name { font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
 footer { border-top: 1px solid var(--line); padding: 1.25rem max(1rem, calc(50vw - 30rem)); font-size: 0.95rem; color: var(--soft); }
@@ -50,7 +51,6 @@ button, select { font: inherit; color: inherit; }
 .gate .bands { height: 13rem; }
 .box { background: var(--card); border: 2px solid var(--ink); border-radius: 12px; padding: 1.5rem; }
 .box p { margin: 0 0 0.75rem; }
-.box .soon { margin: 0.9rem 0 0; font-size: 0.95rem; color: var(--soft); }
 
 .working { padding-top: 3rem; }
 progress { width: 100%; max-width: 30rem; height: 0.75rem; accent-color: var(--ink); }
@@ -63,7 +63,7 @@ progress { width: 100%; max-width: 30rem; height: 0.75rem; accent-color: var(--i
 .place { min-width: 2.2rem; font-size: 1.5rem; line-height: 1.2; font-weight: 700; color: var(--soft); }
 .about { display: grid; gap: 0.2rem; min-width: 0; overflow-wrap: anywhere; }
 .about strong { font-size: 1.2rem; }
-.signs { font-size: 0.95rem; color: var(--soft); }
+.small { font-size: 0.95rem; color: var(--soft); }
 
 .money-map { margin: 2rem 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; }
 .map-heads { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2.1fr) minmax(0, 1.1fr); gap: 0.6rem; align-items: end; justify-items: center; margin-bottom: 0.75rem; }
@@ -88,17 +88,90 @@ summary { cursor: pointer; width: fit-content; text-decoration: underline; text-
 .table { overflow-x: auto; margin-top: 0.75rem; }
 table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 th, td { text-align: left; padding: 0.45rem 1rem 0.45rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
-td:nth-child(3), td:nth-child(4) { max-width: 16rem; overflow: hidden; text-overflow: ellipsis; }
-.amount, th:last-child { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+td { max-width: 18rem; overflow: hidden; text-overflow: ellipsis; }
+.amount { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
 .way::before { content: ""; display: inline-block; width: 0.65rem; height: 0.65rem; margin-right: 0.4rem; border-radius: 2px; background: var(--line); }
 .way.in::before { background: var(--in); }
 .way.out::before { background: var(--out); }
 .innocent { padding-left: 1.2rem; max-width: 40rem; }
 .innocent li { margin: 0.5rem 0; }
 
+
+/* Dropping a file. The input is hidden from sight but still works with a keyboard. */
+#file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.drop { display: grid; gap: 0.1rem; text-align: center; padding: 1.6rem 1rem; border: 2px dashed var(--soft); border-radius: 8px; cursor: pointer; font-size: 1.1rem; }
+.drop span { text-decoration: underline; text-underline-offset: 0.2em; }
+.drop:hover, .dragging .drop { background: #e4eeea; border-color: var(--ink); }
+#file:focus-visible + .or, .box:has(#file:focus-visible) .drop { outline: 3px solid var(--ink); outline-offset: 3px; }
+.box .or { margin: 1.1rem 0 0.75rem; }
+
+.notice { background: #e9f1f7; border-left: 4px solid var(--in); padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; max-width: 46rem; }
+.notice p { margin: 0.25rem 0; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 1.5rem; max-width: 52rem; }
+.field { display: grid; gap: 0.3rem; margin: 0.75rem 0; }
+.field label { font-weight: 700; }
+select, input[type="text"], textarea { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--soft); border-radius: 8px; padding: 0.55rem 0.7rem; width: 100%; max-width: 26rem; }
+textarea { max-width: 40rem; }
+[hidden] { display: none !important; }
+fieldset { border: 0; padding: 0; margin: 1rem 0; }
+legend { font-weight: 700; padding: 0; }
+fieldset label { display: inline-block; margin: 0.4rem 1.5rem 0 0; padding: 0.3rem 0; cursor: pointer; }
+fieldset input { accent-color: var(--ink); width: 1.1rem; height: 1.1rem; vertical-align: -0.15rem; }
+form .main-button { margin-top: 1rem; }
+.preview th, .preview td { padding: 0.45rem 0.8rem; max-width: 14rem; overflow: hidden; text-overflow: ellipsis; color: var(--soft); }
+.preview .used { background: var(--card); color: var(--ink); }
+.role { display: block; font-size: 0.85rem; font-weight: 400; color: var(--soft); }
+.used .role { font-weight: 700; color: var(--ink); }
+
+.file-notes ul { padding-left: 1.2rem; }
+.file-notes li { margin: 0.4rem 0; }
+.file-notes h2 { font-size: 1.15rem; margin-top: 1.5rem; }
+.mark { justify-self: start; font-size: 0.95rem; font-weight: 700; padding: 0.1rem 0.6rem; border-radius: 6px; border: 1px solid var(--ink); }
+.mark.look { background: var(--ink); color: #fff; }
+.mark.fine::before { content: "\2713  "; }
+
+.stay-title { margin-top: 1.5rem; }
+.how { margin-top: 0.75rem; }
+.time-bars { display: block; width: 100%; height: 10.25rem; }
+.time-bars .in { fill: var(--in); }
+.time-bars .out { fill: var(--out); }
+.time-bars .hit { fill: transparent; }
+.time-bars .hit:hover { fill: rgb(19 35 31 / 0.08); }
+.time-bars line { stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0 0 0.75rem; }
+.ends { display: flex; justify-content: space-between; max-width: none; margin: 0.4rem 0 0; font-size: 0.95rem; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+a.main-button { text-decoration: none; display: inline-block; }
+
+.note-page { border: 1px solid var(--line); background: var(--card); padding: 1.5rem; margin-top: 1rem; font-size: 0.95rem; overflow-wrap: anywhere; }
+.note-page h1 { font-size: 1.6rem; }
+.note-page h2 { font-size: 1.1rem; margin-top: 1.1rem; }
+.note-page h3 { font-size: 1rem; }
+.note-page ul { margin: 0.3rem 0; padding-left: 1.2rem; }
+.note-page p { margin: 0.3rem 0; max-width: none; }
+.note-page dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.1rem 1rem; margin: 0.75rem 0 0; }
+.note-page dt { font-weight: 700; }
+.note-page dd { margin: 0; }
+.note-page .table { margin-top: 0.25rem; }
+.note-page th, .note-page td { padding: 0.2rem 0.6rem 0.2rem 0; }
+.note-page td:first-child { white-space: normal; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem; }
+.decision { height: 6rem; border: 1px solid var(--soft); margin-top: 0.4rem; }
+.sign { display: grid; grid-template-columns: 2fr 1fr 2fr; gap: 1rem; margin-top: 2.2rem !important; }
+.sign span { border-top: 1px solid var(--soft); padding-top: 0.2rem; }
+
+/* Text pages */
+.text h2 { margin-top: 2.5rem; }
+.text table { max-width: 52rem; }
+.text .table { margin: 1rem 0; }
+.text li { max-width: 40rem; margin: 0.4rem 0; }
+.text caption { text-align: left; padding: 0 0 0.5rem; font-weight: 700; }
+.text td, .text th { white-space: normal; }
+.text td.n, .text th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
 @media (max-width: 640px) {
   main { padding-top: 0.5rem; }
-  .top span { font-size: 0.85rem; text-align: right; }
+  .top nav { gap: 0.9rem; }
   .gate { grid-template-columns: 1fr; justify-items: center; margin-top: 1.5rem; }
   .gate .bands { display: none; }
   .money-map { padding: 1rem 0.6rem; }
@@ -108,6 +181,16 @@ td:nth-child(3), td:nth-child(4) { max-width: 16rem; overflow: hidden; text-over
   .names.in { padding-right: 0.35rem; }
   .names.out { padding-left: 0.35rem; }
   .count { font-size: 0.78rem; }
+  .two { grid-template-columns: 1fr; }
+}
+@page { size: A4; margin: 14mm; }
+@media print {
+  :root { background: #fff; font-size: 9.5pt; }
+  .top, footer, .no-print, .skip { display: none !important; }
+  main { padding: 0; max-width: none; }
+  .note-page { border: 0; padding: 0; margin: 0; }
+  .two { grid-template-columns: 1fr 1fr; }
+  .table { overflow: visible; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .accounts a { transition: background 0.12s; }
