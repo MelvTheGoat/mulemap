@@ -29,5 +29,7 @@ export default defineConfig({
   plugins: [securityPolicy],
   // The SQL files live in the Python package, one folder up.
   server: { fs: { allow: [".."] } },
+  // One plain file for the worker. The security policy blocks workers that load other files as modules.
+  worker: { format: "iife" },
   build: { assetsInlineLimit: 0, chunkSizeWarningLimit: 1500 },
 });
