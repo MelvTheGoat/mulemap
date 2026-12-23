@@ -41,10 +41,14 @@ SELECT row_no, position, col, CASE WHEN n = 1 THEN 'sender' ELSE 'receiver' END,
 ) WHERE all_of_them = 2;
 
 -- The names row is the first one that fits the most roles. It must fit at least two.
+-- If no names are known, the first row still holds names if it has no number or date in it and the second row does.
 CREATE OR REPLACE TABLE names_row AS
 SELECT coalesce((
     SELECT row_no FROM name_matches GROUP BY row_no HAVING count(DISTINCT role) >= 2
-    ORDER BY count(DISTINCT role) DESC, row_no LIMIT 1), 0) AS row_no;
+    ORDER BY count(DISTINCT role) DESC, row_no LIMIT 1),
+    (SELECT 1 FROM first_cells HAVING count(*) FILTER (WHERE row_no = 1) > 0
+        AND NOT coalesce(bool_or(regexp_matches(title, '^\W*\d')) FILTER (WHERE row_no = 1), false)
+        AND bool_or(regexp_matches(title, '^\W*\d')) FILTER (WHERE row_no = 2)), 0) AS row_no;
 
 CREATE OR REPLACE TABLE file_columns AS
 SELECT p.position, p.col,

@@ -142,3 +142,10 @@ def test_different_currencies_stay_apart(read):
     db = read(HEAD + "2026-01-05,A,B,1,naira\n2026-01-05,A,B,1,US Dollar\n")
     assert [t[4] for t in transfers(db)] == ["NGN", "USD"]
     assert transfers(read("date,from,to,amount\n2026-01-05,A,B,1\n", currency="KES"))[0][4] == "KES"
+
+
+def test_titles_we_do_not_know_are_still_titles(read):
+    chosen = {"date": "when it was", "sender": "x1", "receiver": "x2", "amount": "n"}
+    db = read("when it was,x1,x2,n\n2026-04-25,Ada,Bola,5\n", columns=chosen)
+    assert transfers(db) == [("2026-04-25 00:00:00", "Ada", "Bola", 5, "")]
+    assert not problems(db)
