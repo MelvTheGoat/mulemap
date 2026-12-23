@@ -14,15 +14,12 @@ const POLICY = [
   "form-action 'none'",
 ].join("; ");
 
-// The contact page may talk to one other website, to send the message. It never opens a visitor's file.
-const CONTACT_POLICY = POLICY.replace("connect-src 'self'", "connect-src https://api.web3forms.com").replace("worker-src blob:", "worker-src 'none'");
-
 // Added only to the built site, because the development server needs looser rules.
 const securityPolicy: Plugin = {
   name: "security-policy",
   apply: "build",
-  transformIndexHtml: (_, { filename }) => [
-    { tag: "meta", attrs: { "http-equiv": "Content-Security-Policy", content: filename.endsWith("contact.html") ? CONTACT_POLICY : POLICY }, injectTo: "head-prepend" },
+  transformIndexHtml: () => [
+    { tag: "meta", attrs: { "http-equiv": "Content-Security-Policy", content: POLICY }, injectTo: "head-prepend" },
   ],
 };
 
@@ -34,5 +31,5 @@ export default defineConfig({
   server: { fs: { allow: [".."] } },
   // One plain file for the worker. The security policy blocks workers that load other files as modules.
   worker: { format: "iife" },
-  build: { rolldownOptions: { input: ["index.html", "contact.html"] }, assetsInlineLimit: 0, chunkSizeWarningLimit: 1500 },
+  build: { assetsInlineLimit: 0, chunkSizeWarningLimit: 1500 },
 });
