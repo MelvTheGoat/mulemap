@@ -14,6 +14,11 @@ def safe_cell(value) -> str:
     return "'" + text if re.match(r"\s*[=+\-@\t\r]", text) else text
 
 
+def no_codes(text: str) -> str:
+    """A name in a file can hold hidden codes that clear the screen or turn the text around. Swap them for a plain mark."""
+    return re.sub("[\x00-\x09\x0b-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]", "\ufffd", text)
+
+
 def picked_by(rules: bool, normal: bool) -> str:
     return "the rules and learned normal" if rules and normal else "the rules" if rules else "learned normal"
 
@@ -50,18 +55,18 @@ def main():
     except FileNotFoundError:
         sys.exit(f"There is no file called {args.file}.")
     except FileProblem as problem:
-        sys.exit(str(problem))
+        sys.exit(no_codes(str(problem)))
 
     transfers, accounts = db.execute("SELECT transfers, accounts FROM file_summary").fetchone()
     print(f"Read {transfers:,} transfers between {accounts:,} accounts.")
     for (sentence,) in db.execute("SELECT sentence FROM problem_summary ORDER BY problem_order").fetchall():
-        print(f"- {sentence}")
+        print(no_codes(f"- {sentence}"))
     if day_first is None and db.execute("SELECT is_unclear FROM date_style").fetchone()[0]:
         print("- The dates can be read in two ways. We put the day first. Use --month-first to change that.")
     places = second_opinion(db) if args.second_opinion else {}
     rows = db.execute("SELECT place, account, main_reason, by_rules, by_normal FROM ranked ORDER BY place LIMIT ?", [args.top]).fetchall()
     for place, account, reason, rules, normal in rows:
-        print(f"\n{place}. {account}\n   {reason}\n   Picked by {picked_by(rules, normal)}.")
+        print(no_codes(f"\n{place}. {account}\n   {reason}\n   Picked by {picked_by(rules, normal)}."))
         if account in places:
             print(f"   The trained model puts it at {places[account]:,} of {len(places):,}.")
     if rows:

@@ -4,7 +4,7 @@ import sys
 
 import pytest
 
-from mulemap.cli import safe_cell
+from mulemap.cli import no_codes, safe_cell
 
 SAMPLE = "web/public/samples/sample-transfers.csv"
 
@@ -35,3 +35,8 @@ def test_a_problem_is_one_clear_sentence(tmp_path):
     assert done.returncode == 1 and "Traceback" not in done.stderr
     assert "could not find a column for: sender, receiver" in done.stderr
     assert "no file called" in run("nothing.csv").stderr
+
+
+def test_hidden_codes_in_a_name_cannot_change_the_screen():
+    assert no_codes("Ada\x1b[2J\u202eBola\n") == "Ada\ufffd[2J\ufffdBola\n"
+    assert no_codes("Ọlá Zoë 李") == "Ọlá Zoë 李"
