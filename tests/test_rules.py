@@ -123,10 +123,12 @@ def test_sample_file_is_up_to_date():
         assert sum(1 for _ in f) - 1 == len(make().rows)
 
 
-def test_sample_mules_are_listed_and_most_normal_accounts_are_not():
+def test_sample_list_is_what_the_website_says_it_is():
     listed = {r[0] for r in analyse(SAMPLE).execute("SELECT account FROM ranked").fetchall()}
     with (Path(__file__).parent / "sample_answers.csv").open() as f:
-        answers = {r["account"]: r["is_mule"] == "yes" for r in csv.DictReader(f)}
-    assert {a for a, mule in answers.items() if mule} <= listed
-    # The savings group is listed too. It really does pass money on fast. We show it, not hide it.
-    assert len(listed - {a for a, mule in answers.items() if mule}) <= 3
+        answers = {r["account"]: r for r in csv.DictReader(f)}
+    mules = {account for account, row in answers.items() if row["is_mule"] == "yes"}
+    assert mules <= listed
+    # One innocent account is listed too: the savings group. It really does pass money on fast.
+    # The website tells visitors this, so the test checks that it stays true.
+    assert [answers[account]["kind"] for account in listed - mules] == ["savings group collector"]
