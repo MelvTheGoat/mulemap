@@ -46,7 +46,7 @@ SELECT currency, amount::DECIMAL(20, 6) AS amount FROM (VALUES
 
 -- Money as people read it: "NGN 4,200,000". Small amounts keep their decimals.
 CREATE OR REPLACE MACRO money_text(currency, amount) AS
-    currency || ' ' || CASE
+    CASE WHEN currency = '' THEN '' ELSE currency || ' ' END || CASE
         WHEN amount >= 1000 THEN format('{:,}', round(amount)::BIGINT)
         WHEN amount >= 1 THEN format('{:,.2f}', amount::DOUBLE)
         ELSE format('{:.6f}', amount::DOUBLE)
