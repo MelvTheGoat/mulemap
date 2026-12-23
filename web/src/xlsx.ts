@@ -58,7 +58,7 @@ const csvCell = (text: string) => (/[",\r\n]/.test(text) ? `"${text.replaceAll('
 
 export async function excelToCsv(bytes: Uint8Array): Promise<Uint8Array> {
   const files = entries(bytes);
-  let opened = 0;
+  let opened = 0, seen = 0;
   const read = async (name: string) => {
     const file = files.get(name.toLowerCase());
     if (!file) return "";
@@ -68,7 +68,7 @@ export async function excelToCsv(bytes: Uint8Array): Promise<Uint8Array> {
     if (file.method === 0) return new TextDecoder().decode(part);
     const reader = new Blob([part as BlobPart]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader();
     const decoder = new TextDecoder();
-    let text = "", seen = 0;
+    let text = "";
     for (;;) {
       const { done, value } = await reader.read();
       if (done) return text + decoder.decode();
@@ -101,6 +101,7 @@ export async function excelToCsv(bytes: Uint8Array): Promise<Uint8Array> {
     .map((m) => dateFormats.has(Number(attribute(m[0], "numFmtId"))));
 
   const lines: string[] = [];
+  let written = 0;
   for (const row of sheet.matchAll(/<row(?:\s[^>]*)?>([\s\S]*?)<\/row>/g)) {
     const cells: string[] = [];
     for (const m of row[1]!.matchAll(/<c((?:\s[^>]*?)?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
@@ -117,7 +118,10 @@ export async function excelToCsv(bytes: Uint8Array): Promise<Uint8Array> {
       while (place >= 0 && cells.length < place) cells.push("");
       cells.push(text);
     }
-    lines.push(cells.map(csvCell).join(","));
+    const line = cells.map(csvCell).join(",");
+    written += line.length;
+    if (written > LIMIT) throw new ExcelProblem("too big"); // a small sheet can hold huge gaps
+    lines.push(line);
   }
   return new TextEncoder().encode(lines.join("\n") + "\n");
 }

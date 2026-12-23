@@ -133,3 +133,21 @@ def test_sample_list_is_what_the_website_says_it_is():
     # One innocent account is listed too: the savings group. It really does pass money on fast.
     # The website tells visitors this, so the test checks that it stays true.
     assert [answers[account]["kind"] for account in listed - mules] == ["savings group collector"]
+
+
+def test_codes_in_place_of_names_give_the_same_list(tmp_path):
+    """The privacy page tells people that they can take the names out first."""
+    import csv
+    rows = list(csv.DictReader(open("web/public/samples/sample-transfers.csv", encoding="utf-8")))
+    code = {}
+    for row in rows:
+        for side in ("sender", "receiver"):
+            row[side] = code.setdefault(row[side], f"A{len(code) + 1}")
+    path = tmp_path / "codes.csv"
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, rows[0].keys())
+        writer.writeheader()
+        writer.writerows(rows)
+    look = "SELECT account, score, by_rules, by_normal FROM ranked ORDER BY account"
+    named = sorted((code[a], *rest) for a, *rest in analyse("web/public/samples/sample-transfers.csv").execute(look).fetchall())
+    assert named == analyse(path).execute(look).fetchall()
