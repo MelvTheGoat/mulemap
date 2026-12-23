@@ -139,3 +139,20 @@ for (const [name, text, answer] of [
     await expect(alert).not.toContainText("Something went wrong");
   });
 }
+
+test("a file can be dropped anywhere on the first screen", async ({ page }) => {
+  await page.goto(SITE);
+  const data = await page.evaluateHandle((text) => {
+    const transfer = new DataTransfer();
+    transfer.items.add(new File([text], "mine.csv", { type: "text/csv" }));
+    return transfer;
+  }, `${HEAD}\n${mule("Dayo")}\n`);
+  await page.dispatchEvent("h1", "drop", { dataTransfer: data });
+  await expect(page.locator(".lead")).toContainText("mine.csv has 13 rows");
+});
+
+test("a statement for one account gets a clear answer and an example", async ({ page }) => {
+  await drop(page, "Date,Details,Debit,Credit,Balance\n2026-01-02,POS shop,500,,9500\n2026-01-03,Transfer,,2000,11500\n");
+  await expect(page.getByText("This may be a statement for one account.")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Example of a file that works" })).toBeVisible();
+});
