@@ -19,7 +19,12 @@ async function shot(caption, seconds) {
 }
 const scrollTo = (locator) => locator.evaluate((e) => window.scrollTo(0, e.getBoundingClientRect().top + scrollY - 24));
 
+// The picture that shows when someone shares the link.
+await page.setViewportSize({ width: 1200, height: 630 });
 await page.goto("http://localhost:4180/");
+await page.getByText("The tools are loaded").waitFor();
+await page.screenshot({ path: "public/share.png" });
+await page.setViewportSize({ width: 1000, height: 640 });
 await shot("Open the page. No sign-up, and your file never leaves your computer.", 5);
 await page.locator("#file").setInputFiles("public/samples/sample-transfers.csv");
 await page.getByRole("button", { name: "Find the accounts" }).waitFor();
