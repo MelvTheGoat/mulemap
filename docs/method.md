@@ -1,6 +1,6 @@
 # How MuleMap finds accounts worth checking
 
-This page covers what is live today: the rules. The two other methods come later.
+MuleMap looks at a file in three ways: rules, learned normal, and a trained model. The first two make the list. The third is a second opinion.
 
 ## Following the money
 
@@ -15,11 +15,13 @@ We treat the account like a queue. The oldest money that came in is the first to
 
 **Where this can go wrong:** if an account has old savings sitting in it, new money joins the back of the queue. Fast money can then look slower than it was.
 
-## The six signs
+## Method 1: rules
+
+We look for six known signs.
 
 | Sign | What we look for | Points |
 |---|---|---|
-| Money in and out fast | At least half of the money that came in left again within 48 hours | up to 10 |
+| Money in and out fast | At least half of the money that came in left again within 48 hours, and at least half of what the account sent had just come in | up to 10 |
 | Money that comes back | Money leaves, goes through two or three other accounts, and at least half returns | 7 |
 | Many senders | 8 or more different senders within 72 hours | 3 |
 | Many receivers | 8 or more different receivers within 72 hours | 3 |
@@ -30,7 +32,7 @@ An account needs 7 points to be on the list. Two of the smaller signs together g
 
 Every number above is in [00_settings.sql](../src/mulemap/sql/00_settings.sql).
 
-**These numbers are first guesses.** We chose them by thinking, and by looking at our own sample file. So the sample is not proof that they work. The real tests come in the next stages, and the numbers may change.
+**These numbers are judgement calls.** We chose them by thinking, and by looking at our own sample file and the first 80% of the IBM data. So the sample is not proof that they work. The [results page](https://melvthegoat.github.io/mulemap/#/results) shows how well they do on data they were not chosen on.
 
 ## Reporting limits
 
@@ -42,6 +44,41 @@ A reporting limit is an amount at which a bank must tell the authorities. Some p
 | USD | 10,000 | US rule on cash reports ([31 CFR 1010.311](https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1010/subpart-C/section-1010.311)). It is for cash, not every transfer |
 
 Other currencies have no limit in our list yet, so this sign does not run for them.
+
+## Method 2: learned normal
+
+This uses no fraud labels. It learns from the visitor's own file how accounts usually behave, and then asks how rare each account is.
+
+It looks at three things:
+
+| What | Compared with |
+|---|---|
+| How much of the money passes straight through | Other accounts in the file |
+| How many new people it deals with in a short time | Other accounts in the file |
+| How busy its busiest day is | Its own other days |
+
+If 1 in 200 accounts goes at least this far, the surprise is the logarithm of 200, which is about 5.3. The logarithm keeps one very odd number from drowning the rest. The surprise for passing money counts twice, because that is the main sign. The other two only count for an account that also passes money on, since a busy shop is not a mule.
+
+A sign must be rarer than 1 in 20 to count at all. The code is in [04_normal.sql](../src/mulemap/sql/04_normal.sql).
+
+We tried something harder, an isolation forest, which is a common tool for finding odd rows. The comparison is in [normal_choice.json](../results/normal_choice.json).
+
+## Method 3: the trained model
+
+This is a set of 400 small decision trees, made with LightGBM. It learned from the first 60% of the IBM data, where laundering is marked.
+
+- It sees 43 numbers for each transfer. They describe what the sender and receiver did before: how many transfers, with how many new accounts, how long since the last one, and how large this is next to their usual amounts.
+- It never sees an account number, a row number, the currency, the amount itself, or the payment type. [A test](../tests/test_model.py) checks the list.
+- It only uses earlier transfers. The same test changes later rows and checks that the earlier numbers do not move.
+- An account gets the average score of its three highest transfers.
+
+The file is 331 KB and runs in the browser with a few lines of [our own code](../web/src/model.ts).
+
+**Why it is only a second opinion:** it learned from made-up data. We cannot check how right it is on a real file. A score that nobody can check should not decide the order of a list of people.
+
+## How the list is ordered
+
+Points from the rules and points from learned normal are added up. An account needs 7 from either one to be listed. The code is in [05_rank.sql](../src/mulemap/sql/05_rank.sql).
 
 ## Keeping the file private
 
