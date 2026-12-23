@@ -15,6 +15,12 @@ MuleMap reads a file of money transfers and lists the accounts that look like th
 
 It is free, with no sign-up. It works on a phone.
 
+## Is my file safe?
+
+Yes. There is no server, so there is nowhere to send it. Your browser does all the work, and the page tells it to block other websites. You can check this yourself: open the site, wait until it says the tools are loaded, turn off your internet, and then add your file.
+
+The [privacy page](https://melvthegoat.github.io/mulemap/#/privacy) says what we do, how to check it, and what we cannot protect you from. To report a problem, see [SECURITY.md](SECURITY.md).
+
 ## Results, with the bad ones
 
 All tests use made-up data, because banks do not publish real data. Real life will be harder. A script writes every number below.

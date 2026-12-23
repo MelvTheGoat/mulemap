@@ -44,8 +44,8 @@ test("every page fits a phone that is 390 pixels wide", async ({ page }) => {
     expect(await extra()).toBe(0);
     await page.goBack();
   }
-  for (const [link, title] of [["How it works", "How it works"], ["Results", "Results, with the bad ones"]] as const) {
-    await page.getByRole("link", { name: link }).first().click();
+  for (const [link, title] of [["How it works", "How it works"], ["Results", "Results, with the bad ones"], ["Privacy", "Your file stays with you"]] as const) {
+    await page.locator(".top").getByRole("link", { name: link }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
     expect(await extra()).toBe(0);
   }
