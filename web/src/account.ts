@@ -1,5 +1,5 @@
 // The page for one account: the map, the timeline, the reasons, and room for the visitor's own view.
-import { el, number, plural } from "./dom";
+import { el, number, plural, PRIVATE } from "./dom";
 import * as engine from "./engine";
 import { askModel, opinionSpan, pickedBy } from "./list";
 import { moneyMap } from "./map";
@@ -65,7 +65,7 @@ export async function accountPage(item: engine.Listed) {
   };
   const innocent = [...new Map(reasons.map((r) => [r.sign, r.innocent])).values()];
 
-  show(account,
+  show(`Account ${item.place} on the list`,
     el("p", { class: "back" }, el("a", { href: "#/list" }, "Back to the list")),
     el("h1", {}, account),
     el("p", { class: "lead" }, item.main_reason),
@@ -89,7 +89,7 @@ function yourView(item: engine.Listed) {
     const mark = (box.querySelector<HTMLInputElement>("input:checked")?.value ?? "") as Mark;
     state.marks.set(item.account, { mark, note: note.value.trim() });
   };
-  const note = el("textarea", { id: "note", rows: "3", maxlength: "2000" });
+  const note = el("textarea", { id: "note", rows: "3", maxlength: "2000", ...PRIVATE });
   note.value = now.note;
   note.addEventListener("input", save);
   const choice = (value: Mark, label: string) => {
@@ -120,7 +120,7 @@ export async function notePage(item: engine.Listed) {
   const side = (isOut: number) => rows.filter((r) => r.is_out === isOut)
     .map((r) => [r.other ?? `${plural(r.accounts, "other account", "other accounts")}`, number(r.transfers), r.amount_text]);
   const s = state.summary!;
-  show(`Case note for ${account}`,
+  show(`Case note ${item.place}`,
     el("p", { class: "back no-print" }, el("a", { href: `#/account/${item.place}` }, "Back to the account")),
     el("p", { class: "no-print row" }, print),
     el("article", { class: "note-page" },

@@ -19,5 +19,8 @@ export function svg(tag: string, attributes: Record<string, string> = {}, ...chi
   return node;
 }
 
+/** For every box a visitor types in. Some browsers send typed text to their maker to check the spelling, or remember it. */
+export const PRIVATE = { spellcheck: "false", autocomplete: "off", autocorrect: "off", autocapitalize: "off", writingsuggestions: "false" };
+
 export const number = (n: number) => n.toLocaleString("en-GB");
 export const plural = (n: number, one: string, many: string) => `${number(n)} ${n === 1 ? one : many}`;

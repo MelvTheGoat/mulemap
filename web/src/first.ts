@@ -1,5 +1,5 @@
 // The first screen, the "check your columns" screen, and the work in between.
-import { el, number, plural, svg } from "./dom";
+import { el, number, plural, PRIVATE, svg } from "./dom";
 import * as engine from "./engine";
 import { newPage, show, focusMain } from "./page";
 import { state } from "./state";
@@ -114,7 +114,7 @@ function columnsPage(view: engine.FileView, start: engine.Columns, askDates = fa
   const chosen: engine.Columns = { ...start };
   const table = el("div", { class: "table preview", tabindex: "0", role: "region", "aria-label": "The first rows of your file" });
   const problem = el("p", { class: "problem", role: "alert", hidden: "" });
-  const currency = el("input", { id: "currency", type: "text", maxlength: "12", autocomplete: "off", placeholder: "NGN" });
+  const currency = el("input", { id: "currency", type: "text", maxlength: "12", placeholder: "NGN", ...PRIVATE });
   const currencyRow = el("p", { class: "field" }, el("label", { for: "currency" }, "Your file has no currency column. Which currency is it? You can leave this empty."), currency);
 
   const draw = () => {
