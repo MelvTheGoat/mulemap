@@ -32,6 +32,7 @@ def read_cases(path: Path) -> list[tuple]:
 def load(name: str, threads: int | None = None) -> duckdb.DuckDBPyConnection:
     """Load one IBM set. "place" is the position after sorting by time (ties keep the file order)."""
     db = duckdb.connect()
+    db.execute(f"SET memory_limit = '9GB'; SET temp_directory = '{DATA / 'tmp'}'")
     if threads:
         db.execute(f"SET threads = {threads}")
     cache = DATA / f"{name}.parquet"

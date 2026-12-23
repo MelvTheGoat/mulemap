@@ -10,7 +10,7 @@ from ..engine import read_sql
 from .get_data import DATA
 from .load import load
 
-STEPS = ["00_settings", "02_trace", "03_signs", "04_rank", "05_features", "research_moment"]
+STEPS = ["00_settings", "02_trace", "03_signs", "06_features", "research_moment"]
 
 
 def prepare(name: str):
