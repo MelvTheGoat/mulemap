@@ -1,0 +1,166 @@
+{
+  "files": {
+    "hi_test": {
+      "title": "The last 20% of HI-Small, as if it were a visitor's file",
+      "accounts": 356321,
+      "mules": 303,
+      "touched": 2199,
+      "listed": 11155,
+      "mules_listed": 51,
+      "by_chance": 0.08503568411628841,
+      "top_100": {
+        "list": {
+          "mules": 0,
+          "touched": 3
+        },
+        "rules": {
+          "mules": 2,
+          "touched": 3
+        },
+        "normal": {
+          "mules": 0,
+          "touched": 3
+        },
+        "simple": {
+          "mules": 1,
+          "touched": 20
+        },
+        "model": {
+          "mules": 61,
+          "touched": 100,
+          "mules_by_seed": [
+            61,
+            63,
+            62
+          ],
+          "touched_by_seed": [
+            100,
+            100,
+            100
+          ]
+        }
+      }
+    },
+    "hi_test_without_last_days": {
+      "title": "The same, without the last days",
+      "accounts": 356182,
+      "mules": 115,
+      "touched": 1669,
+      "listed": 11128,
+      "mules_listed": 26,
+      "by_chance": 0.03228686458046729,
+      "top_100": {
+        "list": {
+          "mules": 0,
+          "touched": 0
+        },
+        "rules": {
+          "mules": 2,
+          "touched": 2
+        },
+        "normal": {
+          "mules": 0,
+          "touched": 0
+        },
+        "simple": {
+          "mules": 0,
+          "touched": 19
+        },
+        "model": {
+          "mules": 28,
+          "touched": 69,
+          "mules_by_seed": [
+            28,
+            29,
+            31
+          ],
+          "touched_by_seed": [
+            69,
+            69,
+            72
+          ]
+        }
+      }
+    },
+    "li_test": {
+      "title": "Test D: the last 20% of LI-Small, which the model never saw",
+      "accounts": 486424,
+      "mules": 80,
+      "touched": 1414,
+      "listed": 15131,
+      "mules_listed": 23,
+      "by_chance": 0.0164465569133102,
+      "top_100": {
+        "list": {
+          "mules": 0,
+          "touched": 1
+        },
+        "rules": {
+          "mules": 0,
+          "touched": 1
+        },
+        "normal": {
+          "mules": 0,
+          "touched": 1
+        },
+        "simple": {
+          "mules": 0,
+          "touched": 19
+        },
+        "model": {
+          "mules": 37,
+          "touched": 68,
+          "mules_by_seed": [
+            37,
+            41,
+            38
+          ],
+          "touched_by_seed": [
+            68,
+            73,
+            71
+          ]
+        }
+      }
+    }
+  },
+  "definition": "received laundered money from another account, and sent laundered money on at the same time or later",
+  "test_d": {
+    "trained_on_hi": {
+      "f1": {
+        "mean": 0.2583720557980888,
+        "low": 0.2144144144144144,
+        "high": 0.30160857908847183
+      },
+      "precision": {
+        "mean": 0.27328086825158515,
+        "low": 0.18364197530864199,
+        "high": 0.3961267605633803
+      },
+      "recall": {
+        "mean": 0.26082251082251084,
+        "low": 0.2435064935064935,
+        "high": 0.2813852813852814
+      }
+    },
+    "trained_on_li": {
+      "f1": {
+        "mean": 0.22266559230692495,
+        "low": 0.15687679083094555,
+        "high": 0.259009009009009
+      },
+      "precision": {
+        "mean": 0.22397729447450945,
+        "low": 0.11723768736616702,
+        "high": 0.2847411444141689
+      },
+      "recall": {
+        "mean": 0.23737373737373738,
+        "low": 0.2261904761904762,
+        "high": 0.24891774891774893
+      }
+    },
+    "published_hi_to_li": 0.02,
+    "published_li": 20.83
+  }
+}
