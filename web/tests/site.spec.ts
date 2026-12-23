@@ -40,10 +40,30 @@ test("every page fits a phone that is 390 pixels wide", async ({ page }) => {
   const count = await page.locator(".accounts a").count();
   for (let i = 0; i < count; i++) {
     await page.locator(".accounts a").nth(i).click();
-    await expect(page.locator(".money-map")).toBeVisible();
+    await expect(page.locator(".money-map").first()).toBeVisible();
     expect(await extra()).toBe(0);
     await page.goBack();
   }
+});
+
+test("the trained model answers after the list, and a mark and a note reach the case note", async ({ page }) => {
+  await page.goto(SITE);
+  await page.getByRole("button", { name: "Try a sample" }).click();
+  await expect(page.locator(".accounts li").first()).toContainText(/trained model puts it at \d+ of \d+/, { timeout: 30_000 });
+  await page.locator(".accounts a").first().click();
+  await page.getByLabel("Look further").check();
+  await page.getByLabel("Note").fill("Asked the branch.");
+  await page.getByRole("link", { name: "Make a case note" }).click();
+  await expect(page.locator(".note-page")).toContainText("Look further. Asked the branch.");
+  await expect(page.getByRole("heading", { name: "Decision, written by a person" })).toBeVisible();
+  // It must fit on one sheet of paper.
+  await page.emulateMedia({ media: "print" });
+  const pdf = (await page.pdf({ preferCSSPageSize: true })).toString("latin1");
+  expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
+  await page.emulateMedia({ media: "screen" });
+  await page.goBack();
+  await page.goBack();
+  await expect(page.locator(".accounts .mark")).toHaveText("Look further");
 });
 
 test("opening an old link with no file loaded shows the first screen", async ({ page }) => {
