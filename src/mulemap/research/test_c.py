@@ -14,7 +14,9 @@ import json
 import random
 import tempfile
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime, timedelta
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -176,9 +178,8 @@ def look(seed: int, folder: Path):
 
 def main():
     seen = defaultdict(list)
-    with tempfile.TemporaryDirectory() as folder:
-        for seed in range(TOWNS):
-            kind, listed, place = look(seed, Path(folder))
+    with tempfile.TemporaryDirectory() as folder, ProcessPoolExecutor(4) as pool:
+        for kind, listed, place in pool.map(partial(look, folder=Path(folder)), range(TOWNS)):
             for account, k in kind.items():
                 rules, normal = listed.get(account, (False, False))
                 # The model has no list of its own, so give it one of the same length.
