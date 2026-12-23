@@ -5,8 +5,12 @@ import type { Bar } from "./engine";
 const HALF = 80; // height of each side, in pixels
 const PERIOD: Record<number, string> = { 3600: "hour", 21600: "six hours", 86400: "day", 604800: "week", 2592000: "30 days" };
 
-const day = (ms: number, withTime: boolean) =>
-  new Date(ms).toLocaleString("en-GB", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric", ...(withTime ? { hour: "2-digit", minute: "2-digit" } : {}) });
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const day = (ms: number, withTime: boolean) => {
+  const d = new Date(ms);
+  const time = withTime ? `, ${d.toISOString().slice(11, 16)}` : "";
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}${time}`;
+};
 
 export function timeline(bars: Bar[], currency: string) {
   const step = bars[0]!.seconds * 1000;

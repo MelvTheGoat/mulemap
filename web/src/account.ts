@@ -1,7 +1,7 @@
 // The page for one account: the map, the timeline, the reasons, and room for the visitor's own view.
 import { el, number, plural } from "./dom";
 import * as engine from "./engine";
-import { opinionSpan, pickedBy } from "./list";
+import { askModel, opinionSpan, pickedBy } from "./list";
 import { moneyMap } from "./map";
 import { focusMain, isCurrent, newPage, show } from "./page";
 import { MARKS, type Mark, markOf, state } from "./state";
@@ -75,11 +75,12 @@ export async function accountPage(item: engine.Listed) {
       el("p", {}, `It is number ${item.place} of ${number(state.list.length)} on the list. It was picked by ${pickedBy(item)}.`),
       ...reasons.map(reasonBlock),
       el("article", {}, el("h3", {}, "The trained model's view"), el("p", {}, opinionSpan(account)),
-        el("p", { class: "small" }, "This is only a second opinion, and it does not change the list. The model learned from made-up bank data, so we cannot check how right it is on your file."))),
+        el("p", { class: "small" }, "This is only a second opinion, and it does not change the list. The model learned from one set of made-up bank data. In our test on other data it missed almost every mule, so do not lean on it."))),
     el("section", {}, el("h2", {}, "What could make this innocent"),
       el("ul", { class: "innocent" }, ...innocent.map((text) => el("li", {}, text)))),
     yourView(item));
   focusMain();
+  void askModel(); // after the page is drawn, because it is slow on a big file
 }
 
 function yourView(item: engine.Listed) {

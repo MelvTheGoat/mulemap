@@ -2,7 +2,6 @@
 import { el, number, plural, svg } from "./dom";
 import * as engine from "./engine";
 import { newPage, show, focusMain } from "./page";
-import { askModel } from "./list";
 import { state } from "./state";
 
 const MOST_ROWS = 1_000_000;
@@ -200,5 +199,4 @@ async function finish(view: engine.FileView, isSample: boolean, progress: engine
   state.secondOpinion = undefined;
   if (location.hash === "#/list") window.dispatchEvent(new HashChangeEvent("hashchange"));
   else location.hash = "#/list";
-  void askModel();
 }

@@ -49,8 +49,8 @@ test("every page fits a phone that is 390 pixels wide", async ({ page }) => {
 test("the trained model answers after the list, and a mark and a note reach the case note", async ({ page }) => {
   await page.goto(SITE);
   await page.getByRole("button", { name: "Try a sample" }).click();
-  await expect(page.locator(".accounts li").first()).toContainText(/trained model puts it at \d+ of \d+/, { timeout: 30_000 });
   await page.locator(".accounts a").first().click();
+  await expect(page.getByText(/trained model puts it at \d+ of \d+/)).toBeVisible();
   await page.getByLabel("Look further").check();
   await page.getByLabel("Note").fill("Asked the branch.");
   await page.getByRole("link", { name: "Make a case note" }).click();

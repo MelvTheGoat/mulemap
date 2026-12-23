@@ -10,9 +10,15 @@ const AT_A_TIME = 100;
 export const pickedBy = (item: engine.Listed) =>
   item.by_rules && item.by_normal ? "the rules and learned normal" : item.by_rules ? "the rules" : "learned normal";
 
-/** Ask the trained model, once the list is on the screen. Then fill in every place that waits for it. */
-export async function askModel() {
-  const list = state.list;
+let asked: { list: engine.Listed[]; answer: Promise<void> } | undefined;
+
+/** Ask the trained model, once for each file. It is slow on a big file, so nothing on the screen waits for it. */
+export function askModel() {
+  if (asked?.list !== state.list) asked = { list: state.list, answer: runModel(state.list) };
+  return asked.answer;
+}
+
+async function runModel(list: engine.Listed[]) {
   const answer = await engine.getSecondOpinion().catch((error) => { console.error(error); return "failed" as const; });
   if (state.list !== list) return; // the visitor has moved on to another file
   state.secondOpinion = answer;
@@ -49,7 +55,14 @@ export async function listPage() {
   more.hidden = shown >= list.length;
 
   const save = el("button", { type: "button", class: "quiet-button" }, "Download this list as CSV");
-  save.addEventListener("click", () => void downloadList());
+  save.addEventListener("click", async () => {
+    save.disabled = true;
+    save.textContent = "Getting the list ready";
+    await askModel();
+    if (isCurrent(page)) await downloadList();
+    save.disabled = false;
+    save.textContent = "Download this list as CSV";
+  });
 
   show("Accounts worth checking",
     el("h1", {}, list.length ? `${plural(list.length, "account", "accounts")} worth checking` : "No account stands out"),
@@ -72,7 +85,7 @@ function row(item: engine.Listed) {
     el("span", { class: "about" },
       el("strong", {}, item.account),
       el("span", {}, item.main_reason),
-      el("span", { class: "small" }, `Picked by ${pickedBy(item)}. `, opinionSpan(item.account)),
+      el("span", { class: "small" }, `Picked by ${pickedBy(item)}.`),
       mark && el("span", { class: `mark ${mark}` }, MARKS[mark]))));
 }
 
