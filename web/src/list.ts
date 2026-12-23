@@ -64,6 +64,12 @@ export async function listPage() {
     save.textContent = "Download this list as CSV";
   });
 
+  const clear = el("button", { type: "button", class: "quiet-button" }, "Clear this file");
+  clear.addEventListener("click", () => {
+    history.replaceState(null, "", location.pathname);
+    location.reload(); // a fresh page holds nothing of the old one
+  });
+
   show("Accounts worth checking",
     el("h1", {}, list.length ? `${plural(list.length, "account", "accounts")} worth checking` : "No account stands out"),
     el("p", { class: "lead" }, `We read ${plural(s.transfers, "transfer", "transfers")} between ${number(s.accounts)} accounts, ${s.first_day === s.last_day ? `on ${s.first_day}` : `from ${s.first_day} to ${s.last_day}`}.`),
@@ -74,7 +80,8 @@ export async function listPage() {
     s.days_only && el("p", { class: "notice" }, "This file has dates but no times. If money came in and went out on the same day, we cannot tell which was first. We take it that it came in first, so some accounts may look faster than they were."),
     fileNotes(problems, s),
     list.length > 0 && items, more,
-    list.length > 0 && el("p", {}, save));
+    el("p", { class: "row" }, list.length > 0 && save, clear),
+    el("p", { class: "small" }, "Your file is only in this tab. Closing the tab clears it too."));
   focusMain();
 }
 

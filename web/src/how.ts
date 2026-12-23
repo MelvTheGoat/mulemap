@@ -36,8 +36,7 @@ export function howPage() {
 
     h2("Your file stays with you"),
     p("There is no server. The page brings a small database called DuckDB into your browser, and all the work happens there. The page also tells your browser to block every request to any other website. A test checks this each time we change the code."),
-    p("Nothing is saved. When you close the tab, the file, your marks and your notes are gone."),
-    p("GitHub hosts the page. Like any web host, it can see that someone opened the page. It cannot see your file."),
+    el("p", {}, "Nothing is saved. When you close the tab, the file, your marks and your notes are gone. ", el("a", { href: "#/privacy" }, "Read how we keep your file safe, and how to check it yourself"), "."),
 
     h2("Where MuleMap fails"),
     list("It lists innocent accounts. A savings group and a payment agent really do pass money on fast. Look at the results page to see how often.",

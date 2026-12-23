@@ -4,6 +4,9 @@ import { accountPage, notePage } from "./account";
 import { firstPage, open } from "./first";
 import { howPage } from "./how";
 import { listPage } from "./list";
+import { el } from "./dom";
+import { show } from "./page";
+import { privacyPage } from "./privacy";
 import { resultsPage } from "./results";
 import { state } from "./state";
 
@@ -12,6 +15,7 @@ function route() {
   const [, page, place] = location.hash.split("/");
   if (page === "how") return howPage();
   if (page === "results") return resultsPage();
+  if (page === "privacy") return privacyPage();
   if (!state.summary || !page) return firstPage();
   const item = state.list[Number(place) - 1];
   if (page === "account" && item) void accountPage(item);
@@ -19,7 +23,7 @@ function route() {
   else void listPage();
 }
 
-window.addEventListener("hashchange", route);
+window.addEventListener("hashchange", () => { if (window.top === window) route(); });
 
 // A file can be dropped anywhere on the first screen.
 const target = document.documentElement;
@@ -31,4 +35,14 @@ window.addEventListener("drop", (event) => {
   const file = event.dataTransfer?.files[0];
   if (file && document.querySelector(".drop")) void open(file);
 });
-route();
+
+// Notes are never saved, so ask before a visitor loses them.
+window.addEventListener("beforeunload", (event) => {
+  if ([...state.marks.values()].some((m) => m.mark || m.note)) event.preventDefault();
+});
+
+// Another website could show MuleMap inside its own page and trick a visitor. So we only work in a tab of our own.
+if (window.top === window) route();
+else show("MuleMap", el("h1", {}, "Open MuleMap in its own tab"),
+  el("p", {}, "This page is inside another website, so we stopped it to keep your file safe. "),
+  el("p", {}, el("a", { href: location.origin + location.pathname, target: "_blank", rel: "noopener" }, "Open MuleMap")));
