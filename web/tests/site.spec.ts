@@ -1,0 +1,52 @@
+// What a visitor does, from the first screen to one account.
+import { expect, test } from "@playwright/test";
+
+const SITE = "http://localhost:4173";
+
+test("a visitor can go from the sample to a reason, using only the keyboard", async ({ page }) => {
+  const problems: string[] = [];
+  page.on("pageerror", (e) => problems.push(e.message));
+  page.on("console", (m) => m.type() === "error" && problems.push(m.text()));
+
+  await page.goto(SITE);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Drop in your transfers");
+  await page.getByRole("button", { name: "Try a sample" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("accounts worth checking");
+
+  await page.keyboard.press("Tab");
+  await expect(page.locator(".accounts a").first()).toBeFocused();
+  const name = await page.locator(".accounts strong").first().innerText();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+  await expect(page.locator(".names.in li").last()).toContainText("others");
+  await expect(page.getByRole("heading", { name: "What could make this innocent" })).toBeVisible();
+
+  // The address must not hold the account name, because browsers keep a history.
+  expect(page.url()).not.toContain(name.split(" ")[0]!);
+  await page.goBack();
+  await expect(page.locator(".accounts")).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
+test("every page fits a phone that is 390 pixels wide", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const extra = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  await page.goto(SITE);
+  expect(await extra()).toBe(0);
+  await page.getByRole("button", { name: "Try a sample" }).click();
+  await expect(page.locator(".accounts")).toBeVisible();
+  expect(await extra()).toBe(0);
+  const count = await page.locator(".accounts a").count();
+  for (let i = 0; i < count; i++) {
+    await page.locator(".accounts a").nth(i).click();
+    await expect(page.locator(".money-map")).toBeVisible();
+    expect(await extra()).toBe(0);
+    await page.goBack();
+  }
+});
+
+test("opening an old link with no file loaded shows the first screen", async ({ page }) => {
+  await page.goto(`${SITE}/#/account/3`);
+  await expect(page.getByRole("button", { name: "Try a sample" })).toBeVisible();
+});
