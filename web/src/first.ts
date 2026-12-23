@@ -127,9 +127,10 @@ function columnsPage(view: engine.FileView, start: engine.Columns, askDates = fa
       el("tbody", {}, ...view.first.map((row) => el("tr", {}, ...row.map((cell, i) => el("td", { class: roleOf.has(view.columns[i]!.col) ? "used" : "" }, cell)))))));
     currencyRow.hidden = !!chosen.currency;
   };
+  const isTwin = (title: string) => view.columns.filter((c) => c.title === title).length > 1;
   const fields = ROLES.map(([role, label, needed]) => {
     const select = el("select", { id: `role-${role}` }, el("option", { value: "" }, needed ? "Choose a column" : "None"),
-      ...view.columns.map((c) => el("option", { value: c.col }, c.title)));
+      ...view.columns.map((c, i) => el("option", { value: c.col }, isTwin(c.title) ? `${c.title} (column ${i + 1})` : c.title)));
     select.value = chosen[role] ?? "";
     select.addEventListener("change", () => {
       if (select.value) chosen[role] = select.value; else delete chosen[role];

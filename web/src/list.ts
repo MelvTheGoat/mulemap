@@ -66,7 +66,7 @@ export async function listPage() {
 
   show("Accounts worth checking",
     el("h1", {}, list.length ? `${plural(list.length, "account", "accounts")} worth checking` : "No account stands out"),
-    el("p", { class: "lead" }, `We read ${plural(s.transfers, "transfer", "transfers")} between ${number(s.accounts)} accounts, from ${s.first_day} to ${s.last_day}.`),
+    el("p", { class: "lead" }, `We read ${plural(s.transfers, "transfer", "transfers")} between ${number(s.accounts)} accounts, ${s.first_day === s.last_day ? `on ${s.first_day}` : `from ${s.first_day} to ${s.last_day}`}.`),
     el("p", {}, list.length
       ? "The ones to look at first are at the top. Being here is not proof of anything. Open an account to see why it was picked."
       : "None of the accounts showed enough of the signs we look for. That does not prove they are all fine."),
