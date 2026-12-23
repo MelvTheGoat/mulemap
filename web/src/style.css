@@ -166,8 +166,12 @@ a.main-button { text-decoration: none; display: inline-block; }
 .text .table { margin: 1rem 0; }
 .text li { max-width: 40rem; margin: 0.4rem 0; }
 .text caption { text-align: left; padding: 0 0 0.5rem; font-weight: 700; }
+.text caption span { position: sticky; left: 0; display: block; width: fit-content; max-width: calc(100vw - 2rem); }
+.text details + h3 { margin-top: 1.5rem; }
 .text td, .text th { white-space: normal; }
-.text td.n, .text th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.text td.n, .text th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.text td.n { white-space: nowrap; }
+.text th { vertical-align: bottom; }
 
 @media (max-width: 640px) {
   main { padding-top: 0.5rem; }
@@ -182,6 +186,9 @@ a.main-button { text-decoration: none; display: inline-block; }
   .names.out { padding-left: 0.35rem; }
   .count { font-size: 0.78rem; }
   .two { grid-template-columns: 1fr; }
+  .text table { font-size: 0.82rem; }
+  .text table .small { font-size: 0.72rem; }
+  .text th, .text td { padding-right: 0.55rem; }
 }
 @page { size: A4; margin: 14mm; }
 @media print {

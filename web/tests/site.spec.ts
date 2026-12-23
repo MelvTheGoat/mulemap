@@ -44,6 +44,11 @@ test("every page fits a phone that is 390 pixels wide", async ({ page }) => {
     expect(await extra()).toBe(0);
     await page.goBack();
   }
+  for (const [link, title] of [["How it works", "How it works"], ["Results", "Results, with the bad ones"]] as const) {
+    await page.getByRole("link", { name: link }).first().click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+    expect(await extra()).toBe(0);
+  }
 });
 
 test("the trained model answers after the list, and a mark and a note reach the case note", async ({ page }) => {
