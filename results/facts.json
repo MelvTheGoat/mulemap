@@ -1,0 +1,56 @@
+{
+  "HI-Small": {
+    "transfers": 5078345,
+    "laundering": 5177,
+    "one_in": 981,
+    "laundering_with_a_type": 3209,
+    "cases": 370,
+    "types": 8,
+    "to_self": 591212,
+    "mule_accounts": 1003,
+    "mule_accounts_out_after_in": 899,
+    "last_days_transfers": 1108,
+    "last_days_laundering": 655,
+    "test_laundering": 1797,
+    "laundering_by_ach": 4483,
+    "first_day": "2022-09-01 00:00:00",
+    "last_day": "2022-09-18 16:18:00",
+    "test_cases_by_type": {
+      "BIPARTITE": 21,
+      "CYCLE": 25,
+      "FAN-IN": 20,
+      "FAN-OUT": 21,
+      "GATHER-SCATTER": 39,
+      "RANDOM": 17,
+      "SCATTER-GATHER": 23,
+      "STACK": 26
+    }
+  },
+  "LI-Small": {
+    "transfers": 6924049,
+    "laundering": 3565,
+    "one_in": 1942,
+    "laundering_with_a_type": 1023,
+    "cases": 117,
+    "types": 8,
+    "to_self": 804477,
+    "mule_accounts": 381,
+    "mule_accounts_out_after_in": 351,
+    "last_days_transfers": 223,
+    "last_days_laundering": 134,
+    "test_laundering": 925,
+    "laundering_by_ach": 2611,
+    "first_day": "2022-09-01 00:00:00",
+    "last_day": "2022-09-17 15:28:00",
+    "test_cases_by_type": {
+      "BIPARTITE": 7,
+      "CYCLE": 9,
+      "FAN-IN": 5,
+      "FAN-OUT": 9,
+      "GATHER-SCATTER": 8,
+      "RANDOM": 7,
+      "SCATTER-GATHER": 8,
+      "STACK": 7
+    }
+  }
+}
