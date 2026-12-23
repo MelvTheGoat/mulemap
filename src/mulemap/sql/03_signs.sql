@@ -34,7 +34,7 @@ fast AS (
 ),
 speed AS (
     SELECT account, currency, max(all_fast) AS passed_fast,
-        -- Half of the fast money had left by this time.
+        -- Half of the fast money stayed for this long or less.
         min(held_seconds) FILTER (WHERE so_far * 2 >= all_fast) AS half_gone_seconds
     FROM fast GROUP BY account, currency
 ),
@@ -60,7 +60,7 @@ SELECT m.account, m.currency, 'pass_through',
                ELSE 0.8 END, 2),
     money_text(m.currency, m.money_in) || ' came in. '
         || floor(m.fast_share * 100)::INT || '% of it went out again within '
-        || s.fast_hours || ' hours. Half of that had left within ' || time_text(m.half_gone_seconds) || '.'
+        || s.fast_hours || ' hours. Half of that stayed for ' || time_text(m.half_gone_seconds) || ' or less.'
 FROM account_money m
 JOIN typical t USING (currency)
 CROSS JOIN settings s

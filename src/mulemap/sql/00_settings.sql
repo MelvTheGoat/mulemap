@@ -32,7 +32,7 @@ SELECT * FROM (VALUES
      'An employer paying salaries, or a business paying its suppliers, also pays many people at once.'),
     ('under_limit', 5, 3.0, 'Amounts just under a limit',
      'Rent, school fees or a fixed price can sit just under a limit by chance. A bank may also set its own transfer limit.'),
-    ('woke_up', 6, 3.0, 'Quiet, then suddenly busy',
+    ('woke_up', 6, 3.0, 'Quiet account gets busy',
      'A person may start a business, plan a wedding or get a new job, and use an old account again.')
 ) AS t(sign, sign_order, points, title, innocent);
 
