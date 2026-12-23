@@ -25,6 +25,7 @@ research = [
 
 [tool.pytest.ini_options]
 addopts = "-n auto"
+testpaths = ["tests"]
 
 [build-system]
 requires = ["hatchling"]
