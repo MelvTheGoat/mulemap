@@ -1,12 +1,17 @@
 :root {
   color-scheme: light;
-  --ink: #13231f;
-  --soft: #4c5d57;
-  --page: #f6f8f7;
-  --card: #ffffff;
-  --line: #cdd8d3;
-  --in: #1f6fb2;
-  --out: #c2570c;
+  --ink: #073d35; /* forest green */
+  --soft: #46625b;
+  --page: #f7f5ed; /* ivory */
+  --card: #fffefa;
+  --line: #d8d8ca;
+  --accent: #ff8e79; /* coral: only for what matters most, and never for text on ivory, where it is too pale */
+  --tint: #ffe6df;
+  /* Money in and money out. These are darker than the coral so that they show on ivory,
+     and far enough apart for people who are colour-blind. */
+  --in: #00664f;
+  --out: #e8674f;
+  --round: 10px;
   font-family: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.5;
@@ -21,36 +26,49 @@ h1 { font-size: clamp(1.9rem, 5vw, 2.9rem); font-weight: 700; letter-spacing: -0
 h2 { font-size: 1.45rem; margin-top: 3rem; }
 h3 { font-size: 1.1rem; }
 p { max-width: 40rem; margin: 0.75rem 0; }
+p, li { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 0.2em; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 main:focus-visible { outline: none; }
 .skip { position: absolute; left: -999px; }
-.skip:focus { left: 1rem; top: 0.5rem; background: var(--card); padding: 0.5rem; z-index: 1; }
+.skip:focus { left: 1rem; top: 0.5rem; background: var(--card); padding: 0.75rem; z-index: 1; }
 .lead { font-size: 1.2rem; color: var(--soft); }
 
-.top nav { display: flex; gap: 1.5rem; }
-.top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; width: 100%; max-width: 62rem; margin: 0 auto; padding: 1rem; font-size: 0.95rem; color: var(--soft); }
-.name { font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
-footer { border-top: 1px solid var(--line); padding: 1.25rem max(1rem, calc(50vw - 30rem)); font-size: 0.95rem; color: var(--soft); }
-footer p { margin: 0.25rem 0; }
+/* A green band from edge to edge, for the top, the first screen and the bottom. The border image paints the sides. */
+.top, .hero, footer { background: var(--ink); color: var(--page); border-image: linear-gradient(var(--ink), var(--ink)) fill 0 / 0 / 0 100vmax; }
+.top :focus-visible, footer :focus-visible, .hero > :focus-visible, .hero .lead :focus-visible { outline-color: var(--accent); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%; max-width: 62rem; margin: 0 auto; padding: 0.6rem 1rem; }
+.top a { display: flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+.top nav { display: flex; gap: 1.75rem; }
+.top nav a { border-block: 3px solid transparent; }
+.top nav a:hover { border-bottom-color: var(--page); }
+.top nav a[aria-current] { border-bottom-color: var(--accent); font-weight: 700; }
+.name { font-weight: 800; font-size: 1.25rem; }
+footer { width: 100%; max-width: 62rem; margin: 0 auto; padding: 1.75rem 1rem 2.25rem; font-size: 0.95rem; }
+footer p { margin: 0.35rem 0; }
 .box .tools { margin: 0.9rem 0 0; font-size: 0.95rem; color: var(--soft); min-height: 3em; }
 
 button, select { font: inherit; color: inherit; }
-.main-button { background: var(--ink); color: #fff; border: 0; border-radius: 8px; padding: 0.8rem 1.5rem; font-weight: 700; cursor: pointer; }
-.main-button:hover { background: #29443c; }
-.quiet-button { background: none; border: 1px solid var(--soft); border-radius: 8px; padding: 0.5rem 1rem; margin-top: 0.75rem; cursor: pointer; }
-.problem { border-left: 4px solid var(--out); padding-left: 0.75rem; }
+.main-button { background: var(--accent); color: var(--ink); border: 0; border-radius: var(--round); min-height: 2.75rem; padding: 0.8rem 1.5rem; font-weight: 700; cursor: pointer; }
+.main-button:hover { background: #ffa593; }
+.quiet-button { background: none; border: 1px solid var(--soft); border-radius: var(--round); min-height: 2.75rem; padding: 0.5rem 1.1rem; margin-top: 0.75rem; cursor: pointer; }
+.quiet-button:hover { background: var(--card); border-color: var(--ink); }
+.problem { background: var(--tint); color: var(--ink); border-radius: var(--round); padding: 0.75rem 1rem; }
 
 /* Bands of money, used on the first screen and in the map */
 .bands { display: block; width: 100%; height: 100%; }
-.bands path { opacity: 0.75; }
 .bands.in path { fill: var(--in); }
 .bands.out path { fill: var(--out); }
 
-.first h1 { max-width: 46rem; margin-top: 1.5rem; }
-.gate { display: grid; grid-template-columns: 1fr minmax(0, 26rem) 1fr; align-items: center; margin: 2.5rem 0 1rem; }
+.hero { margin-top: calc(-1.5rem - 1px); padding: 2rem 0 3rem; }
+.hero h1 { max-width: 46rem; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero .lead { color: #d5e3dc; max-width: 48rem; }
+.hero .bands.in path { fill: #7fbfa9; }
+.hero .bands.out path { fill: var(--accent); }
+.gate { display: grid; grid-template-columns: 1fr minmax(0, 26rem) 1fr; align-items: center; margin: 2.25rem 0 0; }
 .gate .bands { height: 13rem; }
-.box { background: var(--card); border: 2px solid var(--ink); border-radius: 12px; padding: 1.5rem; }
+.box { background: var(--page); color: var(--ink); border-radius: var(--round); padding: 1.5rem; }
 .box p { margin: 0 0 0.75rem; }
 
 .working { padding-top: 3rem; }
@@ -61,12 +79,12 @@ progress { width: 100%; max-width: 30rem; height: 0.75rem; accent-color: var(--i
 .accounts a { display: flex; gap: 1rem; padding: 1.1rem 0.5rem; text-decoration: none; }
 .accounts a:hover { background: var(--card); }
 .accounts a:hover strong { text-decoration: underline; }
-.place { min-width: 2.2rem; font-size: 1.5rem; line-height: 1.2; font-weight: 700; color: var(--soft); }
+.place { flex: none; align-self: flex-start; min-width: 2.4rem; padding: 0 0.6rem; border-radius: 1.2rem; background: var(--accent); line-height: 2.4rem; text-align: center; font-weight: 700; }
 .about { display: grid; gap: 0.2rem; min-width: 0; overflow-wrap: anywhere; }
 .about strong { font-size: 1.2rem; }
 .small { font-size: 0.95rem; color: var(--soft); }
 
-.money-map { margin: 2rem 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; }
+.money-map { margin: 2rem 0 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--round); padding: 1.25rem; }
 .map-heads { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2.1fr) minmax(0, 1.1fr); gap: 0.6rem; align-items: end; justify-items: center; margin-bottom: 0.75rem; }
 .map-heads strong { border-bottom: 4px solid var(--ink); overflow-wrap: anywhere; }
 .head-in { border-color: var(--in) !important; justify-self: end; }
@@ -80,17 +98,18 @@ progress { width: 100%; max-width: 30rem; height: 0.75rem; accent-color: var(--i
 .who { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .count { font-size: 0.85rem; color: var(--soft); }
 .names .none { color: var(--soft); }
-.middle { background: var(--ink); border-radius: 6px; }
+.middle { background: var(--ink); border-radius: 6px; margin: 0 3px; }
 figcaption { margin-top: 1rem; font-size: 0.95rem; color: var(--soft); }
 
-article { margin-top: 1.25rem; padding-left: 1rem; border-left: 3px solid var(--line); }
+article { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 article p { margin: 0.3rem 0 0.5rem; }
-summary { cursor: pointer; width: fit-content; text-decoration: underline; text-underline-offset: 0.2em; }
+summary { cursor: pointer; width: fit-content; padding: 0.6rem 0; text-decoration: underline; text-underline-offset: 0.2em; }
 .table { overflow-x: auto; margin-top: 0.75rem; }
 table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 th, td { text-align: left; padding: 0.45rem 1rem 0.45rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
 td { max-width: 18rem; overflow: hidden; text-overflow: ellipsis; }
-.amount { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+.amount { text-align: right; font-variant-numeric: tabular-nums; }
+.amount:last-child { padding-right: 0; }
 .way::before { content: ""; display: inline-block; width: 0.65rem; height: 0.65rem; margin-right: 0.4rem; border-radius: 2px; background: var(--line); }
 .way.in::before { background: var(--in); }
 .way.out::before { background: var(--out); }
@@ -100,23 +119,23 @@ td { max-width: 18rem; overflow: hidden; text-overflow: ellipsis; }
 
 /* Dropping a file. The input is hidden from sight but still works with a keyboard. */
 #file { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.drop { display: grid; gap: 0.1rem; text-align: center; padding: 1.6rem 1rem; border: 2px dashed var(--soft); border-radius: 8px; cursor: pointer; font-size: 1.1rem; }
+.drop { display: grid; gap: 0.1rem; text-align: center; padding: 1.6rem 1rem; border: 2px dashed var(--soft); border-radius: var(--round); cursor: pointer; font-size: 1.1rem; }
 .drop span { text-decoration: underline; text-underline-offset: 0.2em; }
-.drop:hover, .dragging .drop { background: #e4eeea; border-color: var(--ink); }
+.drop:hover, .dragging .drop { background: var(--tint); border-color: var(--ink); }
 .box:has(#file:focus-visible) .drop { outline: 3px solid var(--ink); outline-offset: 3px; }
 .box .or { margin: 1.1rem 0 0.75rem; }
 
-.notice { background: #e9f1f7; border-left: 4px solid var(--in); padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; max-width: 46rem; }
+.notice { background: #e2eee7; padding: 0.9rem 1.1rem; border-radius: var(--round); max-width: 46rem; }
 .notice p { margin: 0.25rem 0; }
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 1.5rem; max-width: 52rem; }
 .field { display: grid; gap: 0.3rem; margin: 0.75rem 0; }
 .field label { font-weight: 700; }
-select, input[type="text"], textarea { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--soft); border-radius: 8px; padding: 0.55rem 0.7rem; width: 100%; max-width: 26rem; }
+select, input[type="text"], textarea { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--soft); border-radius: var(--round); min-height: 2.75rem; padding: 0.55rem 0.7rem; width: 100%; max-width: 26rem; }
 textarea { max-width: 40rem; }
 [hidden] { display: none !important; }
 fieldset { border: 0; padding: 0; margin: 1rem 0; }
 legend { font-weight: 700; padding: 0; }
-fieldset label { display: inline-block; margin: 0.4rem 1.5rem 0 0; padding: 0.3rem 0; cursor: pointer; }
+fieldset label { display: inline-block; margin: 0.25rem 1.5rem 0 0; padding: 0.6rem 0; cursor: pointer; }
 fieldset input { accent-color: var(--ink); width: 1.1rem; height: 1.1rem; vertical-align: -0.15rem; }
 form .main-button { margin-top: 1rem; }
 .preview th, .preview td { padding: 0.45rem 0.8rem; max-width: 14rem; overflow: hidden; text-overflow: ellipsis; color: var(--soft); }
@@ -128,7 +147,7 @@ form .main-button { margin-top: 1rem; }
 .file-notes li { margin: 0.4rem 0; }
 .file-notes h2 { font-size: 1.15rem; margin-top: 1.5rem; }
 .mark { justify-self: start; font-size: 0.95rem; font-weight: 700; padding: 0.1rem 0.6rem; border-radius: 6px; border: 1px solid var(--ink); }
-.mark.look { background: var(--ink); color: #fff; }
+.mark.look { background: var(--ink); color: var(--page); }
 .mark.fine::before { content: "\2713  "; }
 
 .stay-title { margin-top: 1.5rem; }
@@ -137,12 +156,16 @@ form .main-button { margin-top: 1rem; }
 .time-bars .in { fill: var(--in); }
 .time-bars .out { fill: var(--out); }
 .time-bars .hit { fill: transparent; }
-.time-bars .hit:hover { fill: rgb(19 35 31 / 0.08); }
+.time-bars .hit:hover { fill: rgb(7 61 53 / 0.08); }
 .time-bars line { stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0 0 0.75rem; }
 .ends { display: flex; justify-content: space-between; max-width: none; margin: 0.4rem 0 0; font-size: 0.95rem; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
 a.main-button { text-decoration: none; display: inline-block; }
+.back { margin-top: 0; }
+.row .quiet-button { margin-top: 0; }
+.accounts + .row { margin-top: 1.25rem; }
+.back a, .row > a:not(.main-button) { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
 .note-page { border: 1px solid var(--line); background: var(--card); padding: 1.5rem; margin-top: 1rem; font-size: 0.95rem; overflow-wrap: anywhere; }
 .note-page h1 { font-size: 1.6rem; }
@@ -175,28 +198,30 @@ a.main-button { text-decoration: none; display: inline-block; }
 .text th { vertical-align: bottom; }
 
 @media (max-width: 640px) {
-  main { padding-top: 0.5rem; }
-  .top nav { gap: 0.9rem; }
+  main { padding-top: 1.25rem; }
+  .top { gap: 0.5rem; }
+  .top nav { gap: 1rem; }
+  .hero { margin-top: calc(-1.25rem - 1px); padding: 1rem 0 2rem; }
   .gate { grid-template-columns: 1fr; justify-items: center; margin-top: 1.5rem; }
   .gate .bands { display: none; }
   .money-map { padding: 1rem 0.6rem; }
-  .map { grid-template-columns: minmax(0, 7.6rem) 1fr 1rem 1fr minmax(0, 7.6rem); }
+  .map { grid-template-columns: minmax(0, 7.6rem) 1fr 1.25rem 1fr minmax(0, 7.6rem); }
   .map-heads { grid-template-columns: minmax(0, 7.2rem) 1fr minmax(0, 7.2rem); }
-  .names li { font-size: 0.8rem; }
+  .names li { font-size: 0.83rem; }
   .names.in { padding-right: 0.35rem; }
   .names.out { padding-left: 0.35rem; }
-  .count { font-size: 0.78rem; }
+  .count { font-size: 0.83rem; }
   .two { grid-template-columns: 1fr; }
-  .text table { font-size: 0.82rem; }
-  .text table .small { font-size: 0.72rem; }
+  .text table { font-size: 0.86rem; }
+  .text table .small { font-size: 0.8rem; }
   .text th, .text td { padding-right: 0.55rem; }
 }
 @page { size: A4; margin: 14mm; }
 @media print {
-  :root { background: #fff; font-size: 9.5pt; }
+  :root { --page: #fff; --card: #fff; background: #fff; font-size: 9.5pt; }
   .top, footer, .no-print, .skip { display: none !important; }
   main { padding: 0; max-width: none; }
-  .note-page { border: 0; padding: 0; margin: 0; }
+  .note-page { border: 0; border-top: 0; padding: 0; margin: 0; }
   .two { grid-template-columns: 1fr 1fr; }
   .table { overflow: visible; }
 }
