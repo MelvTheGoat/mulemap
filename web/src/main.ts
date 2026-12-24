@@ -13,6 +13,10 @@ import { state } from "./state";
 // The address holds only a place in the list, never an account name, so the browser's history stays clean.
 function route() {
   const [, page, place] = location.hash.split("/");
+  for (const link of document.querySelectorAll(".top nav a")) {
+    if (link.getAttribute("href") === `#/${page}`) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
   if (page === "how") return howPage();
   if (page === "results") return resultsPage();
   if (page === "privacy") return privacyPage();
