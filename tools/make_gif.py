@@ -15,7 +15,7 @@ captions = json.loads((PICTURES / "captions.json").read_text())
 frames = []
 for i, c in enumerate(captions):
     picture = Image.open(PICTURES / f"{i:02d}.png").convert("RGB")
-    frame = Image.new("RGB", (picture.width, picture.height + 56), "#13231f")
+    frame = Image.new("RGB", (picture.width, picture.height + 56), "#073d35")
     frame.paste(picture, (0, 0))
     ImageDraw.Draw(frame).text((frame.width / 2, picture.height + 28), c["caption"], font=ImageFont.load_default(20), fill="white", anchor="mm")
     frames.append(frame.quantize(64, dither=Image.Dither.NONE))
