@@ -33,7 +33,7 @@ export function timeline(bars: Bar[], currency: string) {
   }
   chart.append(svg("line", { x1: "0", x2: String(wide), y1: String(HALF + 2), y2: String(HALF + 2) }));
   return el("figure", { class: "money-map" },
-    el("p", { class: "legend" }, el("span", { class: "way in" }, "Money in, above the line"), el("span", { class: "way out" }, "Money out, below the line")),
+    el("p", { class: "legend" }, el("span", { class: "way in" }, "Money in (above)"), el("span", { class: "way out" }, "Money out (below)")),
     chart,
     el("p", { class: "ends" }, el("span", {}, day(first, false)), el("span", {}, day(bars.at(-1)!.start_ms, false))),
     el("figcaption", {}, `Each bar is one ${PERIOD[bars[0]!.seconds]} of ${currency || "money"}. A longer bar means more money.`));
