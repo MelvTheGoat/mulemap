@@ -7,13 +7,14 @@ import { focusMain, isCurrent, newPage, show } from "./page";
 import { MARKS, type Mark, markOf, state } from "./state";
 import { timeline } from "./timeline";
 
-function table(heads: string[], rows: (Node | string)[][], label: string, first = 20, amountAt = heads.length - 1): Node[] {
+function table(heads: string[], rows: (Node | string)[][], label: string, first = 20, kind = ""): Node[] {
+  const amountAt = heads.length - 1;
   const body = el("tbody");
   const add = (some: (Node | string)[][]) =>
-    body.append(...some.map((r) => el("tr", {}, ...r.map((c, i) => el("td", { class: i === amountAt ? "amount" : "" }, c)))));
+    body.append(...some.map((r) => el("tr", { role: "row" }, ...r.map((c, i) => el("td", { role: "cell", class: i === amountAt ? "amount" : "" }, c)))));
   add(rows.slice(0, first));
   const region = el("div", { class: "table", tabindex: "0", role: "region", "aria-label": label },
-    el("table", {}, el("thead", {}, el("tr", {}, ...heads.map((h, i) => el("th", { scope: "col", class: i === amountAt ? "amount" : "" }, h)))), body));
+    el("table", { role: "table", class: kind }, el("thead", {}, el("tr", { role: "row" }, ...heads.map((h, i) => el("th", { role: "columnheader", scope: "col", class: i === amountAt ? "amount" : "" }, h)))), body));
   if (rows.length <= first) return [region];
   const more = el("button", { type: "button", class: "quiet-button" }, `Show all ${number(rows.length)}`);
   more.addEventListener("click", () => { add(rows.slice(first)); more.remove(); region.focus(); });
@@ -24,7 +25,7 @@ const transferTable = (transfers: engine.Transfer[], account: string) =>
   table(["Row in your file", "Time", "In or out", "From", "To", "Amount"], transfers.map((t) => {
     const way = t.receiver === account ? "in" : t.sender === account ? "out" : "other";
     return [number(t.id), t.time, el("span", { class: `way ${way}` }, way === "other" ? "between others" : way), t.sender, t.receiver, t.amount_text];
-  }), "Transfers behind this reason");
+  }), "Transfers behind this reason", 20, "moves proof");
 
 export async function accountPage(item: engine.Listed) {
   const page = newPage();
@@ -43,7 +44,7 @@ export async function accountPage(item: engine.Listed) {
       timeline(bars, currency),
       el("h3", { class: "stay-title" }, "How long money stayed"),
       ...(stays.length ? table(["Came in", "From", "Stayed", "Went out", "To", "Amount"],
-        stays.map((s) => [s.came, s.sender, s.stayed || "Still there", s.went, s.receiver ?? "", s.amount_text]), "How long money stayed", 6)
+        stays.map((s) => [s.came, s.sender, s.stayed || "Still there", s.went, s.receiver ?? "", s.amount_text]), "How long money stayed", 6, "moves stays")
         : [el("p", {}, "No money came in, so there is nothing to follow.")]),
       stays.length > 0 && stays.length % 200 === 0 ? el("p", { class: "small" }, "These are the 200 biggest pieces.") : "",
       el("details", { class: "how" }, el("summary", {}, "How do we know which money went where?"),

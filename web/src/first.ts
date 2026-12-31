@@ -29,7 +29,8 @@ export function firstPage(message?: string) {
           lines("in", ["M0 8C50 8 50 66 100 66V80C50 80 50 22 0 22Z", "M0 58C50 58 50 82 100 82V90C50 90 50 66 0 66Z",
             "M0 104C50 104 50 92 100 92V112C50 112 50 124 0 124Z", "M0 170C50 170 50 114 100 114V124C50 124 50 180 0 180Z"]),
           el("div", { class: "box" },
-            el("label", { class: "drop", for: "file" }, el("strong", {}, "Drop a CSV or Excel file here"), el("span", {}, "or choose a file")),
+            el("label", { class: "drop", for: "file" }, el("strong", { class: "wide-only" }, "Drop a CSV or Excel file here"), el("span", { class: "wide-only" }, "or choose a file"),
+              el("strong", { class: "phone-only" }, "Choose a CSV or Excel file")),
             picker,
             tools,
             el("p", { class: "or" }, "No file? The sample has three months of made-up transfers, with mule accounts hidden in it."),
@@ -47,11 +48,11 @@ export function firstPage(message?: string) {
 }
 
 const example = () =>
-  el("div", { class: "table", tabindex: "0", role: "region", "aria-label": "Example of a file that works" },
+  el("div", { class: "table example", tabindex: "0", role: "region", "aria-label": "Example of a file that works" },
     el("table", {},
       el("thead", {}, el("tr", {}, ...["Date", "Sender", "Receiver", "Amount", "Currency"].map((h, i) => el("th", { scope: "col", class: i === 3 ? "amount" : "" }, h)))),
       el("tbody", {}, ...[["2026-03-02 09:14", "0123456789", "0987654321", "150,000", "NGN"], ["2026-03-02 11:40", "0987654321", "Corner Shop", "145,000", "NGN"]]
-        .map((r) => el("tr", {}, ...r.map((c, i) => el("td", { class: i === 3 ? "amount" : "" }, c)))))));
+        .map((r) => el("tr", {}, ...r.map((c, i) => el("td", { class: i === 3 ? "amount" : "" }, ...(i ? [c] : [el("span", {}, c.slice(0, 10)), " ", el("span", {}, c.slice(11))]))))))));
 
 function working() {
   const page = newPage();

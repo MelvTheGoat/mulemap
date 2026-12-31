@@ -92,7 +92,7 @@ function row(item: engine.Listed) {
     el("span", { class: "about" },
       el("strong", {}, item.account),
       el("span", {}, item.main_reason),
-      el("span", { class: "small" }, `Picked by ${pickedBy(item)}.`),
+      el("span", { class: "small wide-only" }, `Picked by ${pickedBy(item)}.`),
       mark && el("span", { class: `mark ${mark}` }, MARKS[mark]))));
 }
 

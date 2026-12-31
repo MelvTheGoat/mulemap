@@ -77,8 +77,11 @@ progress { width: 100%; max-width: 30rem; height: 0.75rem; accent-color: var(--i
 .accounts { list-style: none; padding: 0; margin: 2rem 0 0; border-top: 1px solid var(--line); }
 .accounts li { border-bottom: 1px solid var(--line); }
 .accounts a { display: flex; gap: 1rem; padding: 1.1rem 0.5rem; text-decoration: none; }
-.accounts a:hover { background: var(--card); }
-.accounts a:hover strong { text-decoration: underline; }
+/* Only with a mouse. On a phone, the last row you tapped would stay lit. */
+@media (hover: hover) {
+  .accounts a:hover { background: var(--card); }
+  .accounts a:hover strong { text-decoration: underline; }
+}
 .place { flex: none; align-self: flex-start; min-width: 2.4rem; padding: 0 0.6rem; border-radius: 1.2rem; background: var(--accent); line-height: 2.4rem; text-align: center; font-weight: 700; }
 .about { display: grid; gap: 0.2rem; min-width: 0; overflow-wrap: anywhere; }
 .about strong { font-size: 1.2rem; }
@@ -98,7 +101,7 @@ progress { width: 100%; max-width: 30rem; height: 0.75rem; accent-color: var(--i
 .who { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .count { font-size: 0.85rem; color: var(--soft); }
 .names .none { color: var(--soft); }
-.middle { background: var(--ink); border-radius: 6px; margin: 0 3px; }
+.middle { background: var(--ink); border-radius: 6px; margin: 0 3px; height: var(--middle); }
 figcaption { margin-top: 1rem; font-size: 0.95rem; color: var(--soft); }
 
 article { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
@@ -133,6 +136,7 @@ td { max-width: 18rem; overflow: hidden; text-overflow: ellipsis; }
 select, input[type="text"], textarea { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--soft); border-radius: var(--round); min-height: 2.75rem; padding: 0.55rem 0.7rem; width: 100%; max-width: 26rem; }
 textarea { max-width: 40rem; }
 [hidden] { display: none !important; }
+.phone-only { display: none; }
 fieldset { border: 0; padding: 0; margin: 1rem 0; }
 legend { font-weight: 700; padding: 0; }
 fieldset label { display: inline-block; margin: 0.25rem 1.5rem 0 0; padding: 0.6rem 0; cursor: pointer; }
@@ -161,7 +165,7 @@ form .main-button { margin-top: 1rem; }
 .legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0 0 0.75rem; }
 .ends { display: flex; justify-content: space-between; max-width: none; margin: 0.4rem 0 0; font-size: 0.95rem; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
-a.main-button { text-decoration: none; display: inline-block; }
+a.main-button { text-decoration: none; display: inline-flex; align-items: center; }
 .back { margin-top: 0; }
 .row .quiet-button { margin-top: 0; }
 .accounts + .row { margin-top: 1.25rem; }
@@ -197,24 +201,130 @@ a.main-button { text-decoration: none; display: inline-block; }
 .text td.n { white-space: nowrap; }
 .text th { vertical-align: bottom; }
 
-@media (max-width: 640px) {
-  main { padding-top: 1.25rem; }
-  .top { gap: 0.5rem; }
-  .top nav { gap: 1rem; }
-  .hero { margin-top: calc(-1.25rem - 1px); padding: 1rem 0 2rem; }
-  .gate { grid-template-columns: 1fr; justify-items: center; margin-top: 1.5rem; }
-  .gate .bands { display: none; }
-  .money-map { padding: 1rem 0.6rem; }
-  .map { grid-template-columns: minmax(0, 7.6rem) 1fr 1.25rem 1fr minmax(0, 7.6rem); }
-  .map-heads { grid-template-columns: minmax(0, 7.2rem) 1fr minmax(0, 7.2rem); }
-  .names li { font-size: 0.83rem; }
-  .names.in { padding-right: 0.35rem; }
-  .names.out { padding-left: 0.35rem; }
-  .count { font-size: 0.83rem; }
-  .two { grid-template-columns: 1fr; }
-  .text table { font-size: 0.86rem; }
+/* Phones. Smaller words and gaps, and nothing runs off the side. Boxes you type in stay at 16 pixels,
+   because an iPhone zooms the whole page when they are smaller. */
+@media screen and (max-width: 720px) {
+  :root { font-size: 1rem; line-height: 1.42; }
+  .wide-only { display: none !important; }
+  .phone-only { display: inline; }
+  main { padding-top: 1rem; padding-bottom: 2rem; }
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.2rem; margin-top: 1.75rem; }
+  h3 { font-size: 1rem; }
+  p, li { font-size: 0.94rem; }
+  p { margin: 0.5rem 0; }
+  .lead { font-size: 1rem; }
+  .small, figcaption { font-size: 0.84rem; }
+  .main-button, .quiet-button { font-size: 0.95rem; padding: 0.5rem 1.1rem; }
+
+  .top { gap: 0.5rem; padding: 0.15rem 1rem; }
+  .top nav { gap: 1rem; font-size: 0.9rem; }
+  .name { font-size: 1.1rem; }
+  footer { padding: 1rem 1rem 1.5rem; }
+  footer p { font-size: 0.82rem; }
+
+  /* The first screen. The money runs down the page here: in at the top of the box, out at the bottom. */
+  .hero { margin-top: calc(-1rem - 1px); padding: 0.75rem 0 0; }
+  .hero h1 { font-size: 1.75rem; }
+  .gate { grid-template-columns: 1fr; margin-top: 0.5rem; }
+  .gate .bands { height: 2.75rem; }
+  .gate .bands path { transform: matrix(0, 2, 0.5, 0, 0, 0); }
+  .box { padding: 1rem; }
+  .drop { padding: 0.85rem; font-size: 1rem; }
+  .box .tools { margin-top: 0.6rem; font-size: 0.84rem; min-height: 2.9em; }
+  .box .or { margin: 0.6rem 0; }
+  .box .main-button { width: 100%; }
+
+  /* The list. The words start under the number, so they get the full width. */
+  .accounts { margin-top: 1rem; }
+  .accounts a { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 0.6rem; align-items: center; padding: 0.75rem 0; }
+  .about { display: contents; }
+  .about > span { grid-column: 1 / -1; font-size: 0.92rem; }
+  .about .mark { font-size: 0.84rem; }
+  .about strong { font-size: 1.05rem; }
+  .place { align-self: center; min-width: 1.65rem; padding: 0 0.4rem; line-height: 1.65rem; font-size: 0.88rem; }
+  .row { gap: 0.6rem; }
+
+  /* Your columns, two side by side */
+  .fields { grid-template-columns: 1fr 1fr; gap: 0 0.75rem; }
+  .fields .field { align-content: end; margin: 0.4rem 0; }
+  .field label { font-size: 0.88rem; line-height: 1.25; }
+  .field select, .field textarea { font-size: 1rem; }
+
+  /* The map keeps its shape at three quarters of its height */
+  .money-map { margin-top: 1rem; padding: 0.85rem 0.6rem; }
+  .map-heads, .names li { font-size: 0.83rem; }
+  .map-heads { grid-template-columns: 6.3rem minmax(0, 1fr) 6.3rem; margin-bottom: 0.5rem; }
+  .map-heads strong { border-bottom-width: 3px; }
+  .map { grid-template-columns: 6.3rem 1fr 1rem 1fr 6.3rem; height: calc(var(--height) * 0.75); }
+  .middle { height: calc(var(--middle) * 0.75); margin: 0 2px; border-radius: 4px; }
+  .names li { height: 45px; }
+  .names.in { padding-right: 0.3rem; }
+  .names.out { padding-left: 0.3rem; }
+  .count { display: none; }
+  .time-bars { height: 7.5rem; }
+  .legend { gap: 0.1rem 1rem; }
+  .legend, .ends { font-size: 0.84rem; }
+
+  /* Tables. A table that is too wide runs to the edge of the screen, so you can see there is more. */
+  table, .text table { font-size: 0.84rem; }
   .text table .small { font-size: 0.8rem; }
-  .text th, .text td { padding-right: 0.55rem; }
+  th, td, .text th, .text td { padding: 0.4rem 0.5rem 0.4rem 0; }
+  .preview th, .preview td { padding: 0.35rem 0.6rem; }
+  .table { margin-right: -1rem; padding-right: 1rem; }
+  .note-page .table { margin-right: 0; padding-right: 0; }
+  .example { font-size: 0.8rem; }
+  .example table { font-size: inherit; }
+  .example th, .example td { padding-right: 0.35rem; }
+  .example td:first-child { white-space: normal; }
+  .example td span { white-space: nowrap; }
+  /* Tables of money moving: each row becomes two short lines, so nothing is cut off. */
+  .moves thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .moves, .moves tbody { display: block; }
+  .moves tr { display: grid; grid-template-columns: auto 1fr auto; column-gap: 0.35rem; padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
+  .moves td { padding: 0; border: 0; }
+  .moves .amount { grid-area: 1 / 3; }
+  .stays td:nth-child(1) { grid-area: 2 / 1 / auto / 3; color: var(--soft); }
+  .stays td:nth-child(2), .proof td:nth-child(4) { grid-area: 1 / 1; font-weight: 700; }
+  .stays td:nth-child(3) { grid-area: 2 / 3; text-align: right; }
+  .stays td:nth-child(4) { display: none; } /* it came in, and it stayed this long, so this adds nothing new */
+  .stays td:nth-child(5), .proof td:nth-child(5) { grid-area: 1 / 2; }
+  .stays td:nth-child(5):not(:empty)::before, .proof td:nth-child(5)::before { content: "to "; color: var(--soft); }
+  .proof td:nth-child(1) { grid-area: 2 / 3; text-align: right; color: var(--soft); }
+  .proof td:nth-child(1)::before { content: "row "; }
+  .proof td:nth-child(2) { grid-area: 2 / 1 / auto / 3; color: var(--soft); }
+  .proof td:nth-child(3) { display: none; } /* the names already say which way it went */
+
+  /* Reasons: the way it was found sits beside the link, not on a line of its own */
+  article:not(.note-page) { display: grid; grid-template-columns: 1fr auto; margin-top: 0.75rem; padding-top: 0.75rem; }
+  article:not(.note-page) > * { grid-column: 1 / -1; }
+  article:not(.note-page) p { margin: 0.2rem 0; }
+  article details:not([open]) { grid-column: 1; grid-row: 3; }
+  article .small:has(+ details:not([open])) { grid-column: 2; grid-row: 3; align-self: center; }
+  summary { padding: 0.75rem 0; font-size: 0.94rem; }
+  .innocent li { margin: 0.35rem 0; }
+  fieldset { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  fieldset label { margin: 0; padding: 0.7rem 0; font-size: 0.86rem; white-space: nowrap; }
+  fieldset input { margin-left: 0; }
+
+  .note-page { padding: 1rem; margin-top: 0.75rem; }
+  .note-page h1 { font-size: 1.3rem; }
+  .note-page h2 { font-size: 1.05rem; }
+  .note-page p, .note-page li, .note-page dl { font-size: 0.86rem; }
+  .two { grid-template-columns: 1fr; gap: 1rem; }
+  .text h2 { margin-top: 1.75rem; }
+  .text h3 { margin-top: 0.9rem; }
+  .text th:first-child, .text td:first-child { min-width: 5.4rem; }
+  .text .table { margin: 0.75rem -1rem 0.75rem 0; }
+  .notice { padding: 0.7rem 0.9rem; }
+}
+/* Smaller phones */
+@media screen and (max-width: 380px) {
+  .example tr > :last-child { display: none; } /* a file does not need a currency */
+}
+/* Very small phones */
+@media screen and (max-width: 350px) {
+  .top nav { gap: 0.8rem; font-size: 0.82rem; white-space: nowrap; }
 }
 @page { size: A4; margin: 14mm; }
 @media print {

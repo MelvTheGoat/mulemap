@@ -43,7 +43,7 @@ export function moneyMap(account: string, all: MapRow[], currency: string) {
   const left = side(into, "in", height, scale);
   const right = side(out, "out", height, scale);
   const middle = el("div", { class: "middle" });
-  middle.style.height = `${Math.max(sum(into), sum(out)) * scale + 16}px`;
+  middle.style.setProperty("--middle", `${Math.max(sum(into), sum(out)) * scale + 16}px`);
   const map = el("div", { class: "map" }, left.names, left.bands, middle, right.bands, right.names);
   map.style.setProperty("--height", `${height}px`);
   return el("figure", { class: "money-map" },
