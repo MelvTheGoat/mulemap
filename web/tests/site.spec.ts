@@ -29,8 +29,9 @@ test("a visitor can go from the sample to a reason, using only the keyboard", as
   expect(problems).toEqual([]);
 });
 
-test("every page fits a phone that is 390 pixels wide", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+// A very small phone, a common one, a very big one, and a small one turned sideways.
+for (const width of [320, 390, 430, 667]) test(`every page fits a phone that is ${width} pixels wide`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 844 });
   const extra = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   await page.goto(SITE);
   expect(await extra()).toBe(0);
